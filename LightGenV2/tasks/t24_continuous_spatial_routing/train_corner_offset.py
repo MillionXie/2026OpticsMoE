@@ -35,8 +35,8 @@ FINAL_FILES = (
 )
 
 
-def configuration(dataset, seed, mode):
-    profile = read(PROFILE)
+def configuration(dataset, seed, mode, profile_path=PROFILE):
+    profile = read(profile_path)
     check(
         dataset in profile['datasets'] and seed in profile['seeds'] and mode in profile['modes'],
         'Run is not in the specified cohort',
@@ -59,7 +59,7 @@ def configuration(dataset, seed, mode):
         'offset_lr': profile['offset_lr'],
         'offset_limit_px': profile['max_offset_px'],
         'data_config_sha256': train.sha256(base),
-        'protocol_sha256': train.sha256(PROFILE),
+        'protocol_sha256': train.sha256(profile_path),
         'assigned_gpu_uuid': profile['gpu_uuids'][str(seed)],
     }
 
@@ -72,7 +72,7 @@ def optimizer_for(model, config):
     ]
     extra = [v for n, v in params.items() if n not in COMMON]
     check(
-        sum(p.numel() for p in extra) == (16 if config['mode'] == 'offset' else 0),
+        sum(p.numel() for p in extra) == (0 if config['mode'] == 'fixed' else 16),
         'Unexpected number of offset degrees of freedom',
     )
     if extra:
@@ -80,11 +80,18 @@ def optimizer_for(model, config):
     return torch.optim.Adam(groups)
 
 
-def anchored_reference(dataset, seed):
+def anchored_reference(dataset, seed, cohort=REFERENCE_COHORT, source=None):
     name = f'{dataset}_s{seed}_fixed'
-    root = train.TASK / 'runs' / 'simulation' / REFERENCE_COHORT / name
-    transfer = train.TASK / 'reports' / REFERENCE_COHORT / 'transfer.json'
-    known = read(transfer)['verified'][name]['sha256']
+    root = train.TASK / 'runs' / 'simulation' / cohort / name
+    transfer = read(train.TASK / 'reports' / cohort / 'transfer.json')
+    if cohort == REFERENCE_COHORT:
+        known = transfer['verified'][name]['sha256']
+    else:
+        files = transfer['transfers']['train']['files']
+        check(source and transfer['source'] == source and
+              train.sha256(root/'manifest.json') == files[name+'/manifest.json'], 'Archived cohort identity mismatch')
+        known = read(root/'manifest.json')
+        check(all(files[name+'/'+n] == digest for n, digest in known.items()), 'Transferred fixed reference differs')
     check(
         read(root / 'manifest.json') == known and read(root / 'status.json')['state'] == 'complete',
         'Reference manifest or completion state differs from the archived transfer',
@@ -104,6 +111,7 @@ def anchored_reference(dataset, seed):
         and lock['seed'] == seed
         and lock['target_epoch'] == 180
         and lock['TEST_selection_calls'] == 0
+        and (source is None or source == lock['source_commit'])
         and lock['best_checkpoint_sha256'] == known['best_checkpoint.pt'],
         'Wrong archived fixed model',
     )
@@ -156,7 +164,8 @@ def verify_exact_zero(ref, model, split, batch, device, archived_file):
 
 
 def admission(model, cfg, dataset, inputs, identity, device):
-    root, lock, known = anchored_reference(dataset, cfg['seed'])
+    root, lock, known = anchored_reference(dataset, cfg['seed'], cfg.get('reference_cohort', REFERENCE_COHORT),
+                                          cfg.get('reference_source'))
     original_meta = read(root / 'metadata.json')
     check(
         original_meta['data'] == identity
@@ -198,7 +207,7 @@ def admission(model, cfg, dataset, inputs, identity, device):
         and all(updates[n] > 0 for n in COMMON),
         'Expected finite live optical/router/readout update',
     )
-    if cfg['mode'] == 'offset':
+    if cfg['mode'] in ('offset', 'recoverable_offset'):
         check(any(updates[n] > 0 for n in updates if n not in COMMON), 'No offset gradient update at zero')
     return {
         'original_run': root.relative_to(train.TASK).as_posix(),
@@ -346,7 +355,7 @@ def metadata(args, cfg, model, device, gpu):
             'name': 'Adam',
             'phase_lr': cfg['phase_lr'],
             'head_lr': cfg['head_lr'],
-            'offset_lr': cfg['offset_lr'] if cfg['mode'] == 'offset' else None,
+            'offset_lr': cfg['offset_lr'] if cfg['mode'] != 'fixed' else None,
             'clip_gradient_norm': 5.0,
             'weight_decay': 0.0,
             'schedule': 'constant',
@@ -354,7 +363,7 @@ def metadata(args, cfg, model, device, gpu):
     }
 
 
-def fit_and_finalize(args, model, cfg, inputs, commit, device):
+def fit_and_finalize(args, model, cfg, inputs, commit, device, observer=None):
     out = args.out
     opt = optimizer_for(model, cfg)
     last = out / 'last_checkpoint.pt'
@@ -368,6 +377,8 @@ def fit_and_finalize(args, model, cfg, inputs, commit, device):
         del state
     if args.finalize:
         check(best is not None, 'Finalize requires a committed epoch')
+        if 'fixed_epochs' in cfg:
+            check(len(hist) == cfg['fixed_epochs'], 'Finalize requires the complete preregistered budget')
         model.load_state_dict(best['model'], strict=True)
         lock = {
             'mode': cfg['mode'],
@@ -396,8 +407,13 @@ def fit_and_finalize(args, model, cfg, inputs, commit, device):
     check(target >= len(hist), 'Cannot lower an already committed epoch')
     for e in range(len(hist) + 1, target + 1):
         started = time.monotonic()
-        row = train_epoch(model, opt, inputs, cfg, rng, device)
-        val = train.evaluate(model, inputs['val'], cfg['batch'], device)
+        if observer is None:
+            row = train_epoch(model, opt, inputs, cfg, rng, device)
+            evaluate = train.evaluate
+        else:
+            row = observer.epoch(model, opt, inputs, cfg, rng, device, e)
+            evaluate = observer.evaluate
+        val = evaluate(model, inputs['val'], cfg['batch'], device)
         snap = {
             'config': cfg,
             'model': model.state_dict(),
@@ -411,7 +427,10 @@ def fit_and_finalize(args, model, cfg, inputs, commit, device):
             best = {**snap, 'model': {n: p.detach().cpu().clone() for n, p in snap['model'].items()}}
         with torch.random.fork_rng(devices=[torch.cuda.current_device()] if device.type == 'cuda' else []):
             for s in ('train', 'test'):
-                row[s] = metrics(train.evaluate(model, inputs[s], cfg['batch'], device))
+                measurement = evaluate(model, inputs[s], cfg['batch'], device)
+                row[s] = metrics(measurement)
+                if observer is not None:
+                    row[s]['frozen_movement'] = measurement['frozen_movement']
         row.update(epoch=e, validation=val, elapsed_seconds=time.monotonic() - started)
         hist.append(row)
         payload = {
@@ -445,9 +464,10 @@ def fit_and_finalize(args, model, cfg, inputs, commit, device):
     )
 
 
-def run(args):
+def run(args, cfg=None, observer=None, entry_module=None):
     out, device = args.out, torch.device(args.device)
-    cfg = configuration(args.dataset, args.seed, args.mode)
+    if cfg is None:
+        cfg = configuration(args.dataset, args.seed, args.mode)
     gpu = train.require_authorized_gpu(cfg['authorized_gpu_uuids']) if device.type == 'cuda' else None
     check(gpu is None or gpu == cfg['assigned_gpu_uuid'], 'Unexpected physical GPU for this paired seed')
     torch.set_num_threads(4)
@@ -475,7 +495,7 @@ def run(args):
     meta.update(
         config_file_sha256=train.sha256(out / 'config.json'),
         pid=os.getpid(),
-        command=[sys.executable, '-m', __spec__.name, *sys.argv[1:]],
+        command=[sys.executable, '-m', entry_module or __spec__.name, *sys.argv[1:]],
     )
     train.write(mpath, meta)
     train.write(out / 'status.json', dict(state='loading', pid=os.getpid(), target_epoch=args.to_epoch))
@@ -495,7 +515,7 @@ def run(args):
         )
         train.write(out / 'status.json', dict(state='complete', admission=True, pid=os.getpid()))
     else:
-        fit_and_finalize(args, model, cfg, inputs, meta['source_commit'], device)
+        fit_and_finalize(args, model, cfg, inputs, meta['source_commit'], device, observer)
 
 
 def main():

@@ -64,7 +64,7 @@ def verify_training_state(state, history, config, model, optimizer):
     return rng
 
 
-def train_epoch(model, optimizer, inputs, config, rng, device):
+def train_epoch(model, optimizer, inputs, config, rng, device, observe_clip=None):
     fields, labels, _ = inputs['train']
     batch = config['batch']
     model.train()
@@ -76,7 +76,9 @@ def train_epoch(model, optimizer, inputs, config, rng, device):
         output = model(fields[index].to(device))
         loss = F.cross_entropy(output['logits'], labels[index].to(device), label_smoothing=config['label_smoothing'])
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 5., error_if_nonfinite=True)
+        total_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 5., error_if_nonfinite=True)
+        if observe_clip is not None:
+            observe_clip(total_norm)
         optimizer.step()
         loss_sum += loss.detach() * len(index)
     return {'train_loss': loss_sum.item() / len(order), 'train_steps': (len(order) + batch - 1) // batch,

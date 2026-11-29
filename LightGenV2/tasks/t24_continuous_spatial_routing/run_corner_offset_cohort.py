@@ -49,7 +49,7 @@ def finished(out, stage, epoch):
     return status['state'] == 'complete' and (out / 'manifest.json').exists()
 
 
-def dispatch(stage, root, profile, epoch=0):
+def dispatch(stage, root, profile, epoch=0, *, worker_module='train_corner_offset'):
     waiting = [j for j in jobs_for(profile) if not finished(root/key(j), stage, epoch)]
     active, retries, errors = {}, {}, []
     serial_gpus = set()
@@ -87,7 +87,7 @@ def dispatch(stage, root, profile, epoch=0):
                     sibling = read(path) if path.exists() else {}
                     if sibling.get('pid') != peers[0][1] or sibling.get('state') != 'training':
                         continue
-                command = [sys.executable, '-m', __package__+'.train_corner_offset',
+                command = [sys.executable, '-m', __package__+'.'+worker_module,
                            '--dataset', ds, '--seed', str(seed), '--mode', mode, '--out', str(root/name), '--device','cuda']
                 command += ['--to-epoch',str(epoch)] if stage == 'train' else ['--'+stage]
                 env = {**os.environ, 'CUDA_VISIBLE_DEVICES':gpu, 'OMP_NUM_THREADS':'4', 'PYTHONUNBUFFERED':'1'}
