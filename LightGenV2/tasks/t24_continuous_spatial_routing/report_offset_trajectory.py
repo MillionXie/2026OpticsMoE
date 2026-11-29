@@ -231,11 +231,15 @@ def figures(ds, seeds, out):
         fixed = read_json(OLD/f'{ds}_s{seed}_fixed'/'history.json')
         axes[0,col].set_title(f'{DATASETS[ds][0]} · seed {seed}')
         es=np.arange(1,EPOCHS+1)
-        axes[0,col].plot(es,[r['test']['accuracy']*100 for r in fixed],color='0.5',lw=1,label='Fixed TEST')
-        for arm,label,color in zip(ARMS,('Legacy','Recovery'),('#0d73a7','#c55112')):
+        axes[0,col].plot(es,[r['test']['accuracy']*100 for r in fixed],color='0.5',lw=1,label='Fixed corners')
+        chosen = record['original']['selection']['fixed_epoch']
+        axes[0,col].scatter(chosen, fixed[chosen-1]['test']['accuracy']*100, s=25, color='0.5', zorder=4)
+        for arm,label,color in zip(ARMS,('Original offset','Recoverable offset'),('#0d73a7','#c55112')):
             a=record[arm]
             steps=a['trace']['epochs']
-            axes[0,col].plot(es,[r['test']['accuracy_percent'] for r in a['epochs']],c=color,lw=1,label=label+' TEST')
+            axes[0,col].plot(es,[r['test']['accuracy_percent'] for r in a['epochs']],c=color,lw=1,label=label)
+            chosen = a['selected_epoch']
+            axes[0,col].scatter(chosen, a['epochs'][chosen-1]['test']['accuracy_percent'], s=25, color=color, zorder=4)
             axes[1,col].plot(es,[r['val']['accuracy_percent'] for r in a['epochs']],c=color,lw=1)
             axes[2,col].plot(es,[r['train']['accuracy_percent'] for r in a['epochs']],c=color,lw=1)
             axes[3,col].plot(es,[r['moving_images']*100/r['split_frozen']['train']['images'] for r in steps],c=color,lw=1)
@@ -243,11 +247,14 @@ def figures(ds, seeds, out):
         axes[1,col].plot(es,[r['validation']['accuracy']*100 for r in fixed],c='0.5',lw=1)
         axes[2,col].plot(es,[r['train']['accuracy']*100 for r in fixed],c='0.5',lw=1)
         axes[4,col].set_xlabel('Epoch')
+        for ax in axes[3:,col]:
+            ax.set_ylim(-2,102)
+            ax.set_yticks([0,25,50,75,100])
         for ax in axes[:,col]:
             ax.grid(axis='y',alpha=.28)
     for ax,title in zip(axes[:,0],('TEST accuracy (%)','VAL accuracy (%)','TRAIN accuracy (%)','TRAIN images moving (%)','TRAIN batches with gradient (%)')):
         ax.set_ylabel(title)
-    axes[0,0].legend(fontsize=8)
+    axes[0,0].legend(fontsize=8, title='Dots mark VAL selection', title_fontsize=7)
     save_fig(fig,out/f'{ds}_trajectory.svg')
 
 

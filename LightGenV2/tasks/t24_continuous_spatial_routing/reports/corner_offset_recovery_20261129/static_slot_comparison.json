@@ -1,0 +1,542 @@
+{
+  "runs": {
+    "kather_s37_recoverable_offset": {
+      "run": "kather_s37_recoverable_offset",
+      "seed": 37,
+      "dataset": "kather",
+      "training_source": "a5ed9cd9524355308166c0c948f56bf5303e54f0",
+      "selected_epoch": 89,
+      "best_sha256": "37dd086fd02880a3180715454bf24f429a9622a36fa7667edfbbb8dfa3d57152",
+      "TRAIN_npz_sha256": "4968b0dd9e92aca0d735aeff7b39f48d422d4dbdab736db396659e39ecb59c3e",
+      "TEST_npz_sha256": "6fe8974b2c0627cd7dd71e262565a0d904821fe3770dcab9481dc6a4351de85a",
+      "source_sha256": "c6c5519cfed75b343772daac2f61fcfe759e436765c6fe326c3dce5fccaf314d",
+      "data": {
+        "manifest_sha256": "f859b19f58b95eea781d6b9305ce064209fcb6b8c5f8637df5545913db22dcfd",
+        "index_sha256": "0c55563ce242cb64f9cc6f2faae07d1b88bf1456b639fbcd6f74e2f387327d7b",
+        "archive_sha256": "47756bfdb12c48870e8738dd601c7dfe8b116050399e69f4fe8b7bf082387f44",
+        "classes": [
+          "01_TUMOR",
+          "02_STROMA",
+          "03_COMPLEX",
+          "04_LYMPHO",
+          "05_DEBRIS",
+          "06_MUCOSA",
+          "07_ADIPOSE",
+          "08_EMPTY"
+        ],
+        "counts": {
+          "train": 3496,
+          "val": 752,
+          "test": 752
+        },
+        "pixel_hash_overlap_counts": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "duplicate_hashes_within_split": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "patient_independence_verified": false,
+        "raw_cache_sha256": "b6d887d8dfc890f5829639b47dd63e7fe22d1fee100119617a36756e32631ce7",
+        "raw_pixel_and_label_alignment_checked": true
+      },
+      "gpu_uuid": "GPU-e8837b85-d55b-8e81-aaa5-ec1ac326932d",
+      "archived_metadata_sha256": "1bc948ea1e6a6dcd663e828c345c52c09d8d1aa9ffc7f278ad6b8d78eb428333",
+      "locked_selection_sha256": "094ea8fa9bec23371de5e37977585f45903055bbf99b7bceac030ec8c4c4936d",
+      "TEST_optimization_steps": 0,
+      "protocol": "Original hard gate and powers; mean per slot over both ranks of original TRAIN. Unseen slot uses its original corner.",
+      "train_slot_counts": [
+        3496,
+        205,
+        3291,
+        0
+      ],
+      "train_mean_inward_yx_px": [
+        [
+          0.0,
+          0.02898031346781235
+        ],
+        [
+          0.8823585423027597,
+          0.8852402849895198
+        ],
+        [
+          0.006726348700765345,
+          0.988471717339669
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "test_slot_counts": [
+        752,
+        50,
+        702,
+        0
+      ],
+      "unseen_train_slots_1based": [
+        4
+      ],
+      "fallback_test_beams": 0,
+      "fallback_test_images": 0,
+      "canonical_score_max_abs_error": {
+        "on": 0.0,
+        "zero": 0.0
+      },
+      "n": 752,
+      "correct": {
+        "zero": 548,
+        "static": 544,
+        "on": 544
+      },
+      "static_to_on": {
+        "n": 752,
+        "corrected": 0,
+        "harmed": 0,
+        "both_correct": 544,
+        "both_wrong": 208,
+        "net_correct": 0,
+        "delta_pp": 0.0,
+        "correct_before": 544,
+        "correct_after": 544
+      },
+      "zero_to_static": {
+        "n": 752,
+        "corrected": 7,
+        "harmed": 11,
+        "both_correct": 537,
+        "both_wrong": 197,
+        "net_correct": -4,
+        "delta_pp": -0.5319148936170213,
+        "correct_before": 548,
+        "correct_after": 544
+      },
+      "zero_to_on": {
+        "n": 752,
+        "corrected": 7,
+        "harmed": 11,
+        "both_correct": 537,
+        "both_wrong": 197,
+        "net_correct": -4,
+        "delta_pp": -0.5319148936170213,
+        "correct_before": 548,
+        "correct_after": 544
+      }
+    },
+    "kather_s53_recoverable_offset": {
+      "run": "kather_s53_recoverable_offset",
+      "seed": 53,
+      "dataset": "kather",
+      "training_source": "a5ed9cd9524355308166c0c948f56bf5303e54f0",
+      "selected_epoch": 67,
+      "best_sha256": "c970316f20435e8b4b422de1f975f6f111625a56238ed527a53e7fa2afe01f5a",
+      "TRAIN_npz_sha256": "7f6fa9ef3d1c30dffb788c69735d476cdba212a6da315aed740ade1f42a93586",
+      "TEST_npz_sha256": "a0c25f8f6fd29c0eb70d5660074b9ccf54a6fd915937195623366fbb86fa5d96",
+      "source_sha256": "c6c5519cfed75b343772daac2f61fcfe759e436765c6fe326c3dce5fccaf314d",
+      "data": {
+        "manifest_sha256": "f859b19f58b95eea781d6b9305ce064209fcb6b8c5f8637df5545913db22dcfd",
+        "index_sha256": "0c55563ce242cb64f9cc6f2faae07d1b88bf1456b639fbcd6f74e2f387327d7b",
+        "archive_sha256": "47756bfdb12c48870e8738dd601c7dfe8b116050399e69f4fe8b7bf082387f44",
+        "classes": [
+          "01_TUMOR",
+          "02_STROMA",
+          "03_COMPLEX",
+          "04_LYMPHO",
+          "05_DEBRIS",
+          "06_MUCOSA",
+          "07_ADIPOSE",
+          "08_EMPTY"
+        ],
+        "counts": {
+          "train": 3496,
+          "val": 752,
+          "test": 752
+        },
+        "pixel_hash_overlap_counts": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "duplicate_hashes_within_split": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "patient_independence_verified": false,
+        "raw_cache_sha256": "b6d887d8dfc890f5829639b47dd63e7fe22d1fee100119617a36756e32631ce7",
+        "raw_pixel_and_label_alignment_checked": true
+      },
+      "gpu_uuid": "GPU-3f60d773-4dd8-d706-ef48-a4dfc5af6c55",
+      "archived_metadata_sha256": "7415ec97ee25b3548cf26ec03960d9540c160b80ffd75577a3ced2f98c470f83",
+      "locked_selection_sha256": "2719257ab30aad878397b7790311673720116c99ac00e8124d54a2e06cf84d41",
+      "TEST_optimization_steps": 0,
+      "protocol": "Original hard gate and powers; mean per slot over both ranks of original TRAIN. Unseen slot uses its original corner.",
+      "train_slot_counts": [
+        2261,
+        1235,
+        3496,
+        0
+      ],
+      "train_mean_inward_yx_px": [
+        [
+          0.0,
+          0.9815281184043362
+        ],
+        [
+          1.1499162533505243,
+          5.658725012651822e-06
+        ],
+        [
+          0.0,
+          0.0001877207858850263
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "test_slot_counts": [
+        480,
+        272,
+        752,
+        0
+      ],
+      "unseen_train_slots_1based": [
+        4
+      ],
+      "fallback_test_beams": 0,
+      "fallback_test_images": 0,
+      "canonical_score_max_abs_error": {
+        "on": 0.0,
+        "zero": 0.0
+      },
+      "n": 752,
+      "correct": {
+        "zero": 581,
+        "static": 583,
+        "on": 582
+      },
+      "static_to_on": {
+        "n": 752,
+        "corrected": 0,
+        "harmed": 1,
+        "both_correct": 582,
+        "both_wrong": 169,
+        "net_correct": -1,
+        "delta_pp": -0.13297872340425532,
+        "correct_before": 583,
+        "correct_after": 582
+      },
+      "zero_to_static": {
+        "n": 752,
+        "corrected": 7,
+        "harmed": 5,
+        "both_correct": 576,
+        "both_wrong": 164,
+        "net_correct": 2,
+        "delta_pp": 0.26595744680851063,
+        "correct_before": 581,
+        "correct_after": 583
+      },
+      "zero_to_on": {
+        "n": 752,
+        "corrected": 7,
+        "harmed": 6,
+        "both_correct": 575,
+        "both_wrong": 164,
+        "net_correct": 1,
+        "delta_pp": 0.13297872340425532,
+        "correct_before": 581,
+        "correct_after": 582
+      }
+    },
+    "blood_s37_recoverable_offset": {
+      "run": "blood_s37_recoverable_offset",
+      "seed": 37,
+      "dataset": "blood",
+      "training_source": "a5ed9cd9524355308166c0c948f56bf5303e54f0",
+      "selected_epoch": 131,
+      "best_sha256": "225ca832f01795c3edce8de11c3b900bcd79f8f940877d977065653245925dfc",
+      "TRAIN_npz_sha256": "77135eb35f11300b14ee233acc9f837448df465ee494ff3c9622e72438077aaa",
+      "TEST_npz_sha256": "1f6ff6382495860bc6c0017bf5ccc66c7777ad4ecfed4bc216e2b5d74ffbaa08",
+      "source_sha256": "c6c5519cfed75b343772daac2f61fcfe759e436765c6fe326c3dce5fccaf314d",
+      "data": {
+        "manifest_sha256": "26ab322731705b9b421689db441c884dc2c2ec466de7d6d9424424731baedea9",
+        "index_sha256": "ebc387e95236cccec1a606f4d07279831d227af86fb6dfee9bfeb4169fe40b0d",
+        "archive_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+        "classes": [
+          "basophil",
+          "eosinophil",
+          "erythroblast",
+          "immature_granulocytes",
+          "lymphocyte",
+          "monocyte",
+          "neutrophil",
+          "platelet"
+        ],
+        "counts": {
+          "train": 11948,
+          "val": 1712,
+          "test": 3421
+        },
+        "pixel_hash_overlap_counts": {
+          "train_val": 0,
+          "train_test": 5,
+          "val_test": 1
+        },
+        "duplicate_hashes_within_split": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "patient_independence_verified": false,
+        "raw_cache_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+        "raw_pixel_and_label_alignment_checked": true
+      },
+      "gpu_uuid": "GPU-e8837b85-d55b-8e81-aaa5-ec1ac326932d",
+      "archived_metadata_sha256": "9c67753bbb3b85e0f11b7761144b951c9e86bb2d7997483821b0bcd1a3e49985",
+      "locked_selection_sha256": "7d8293de4947da85d47105c0e80dc9feaff494a91e8ceaeca521ce30a141565e",
+      "TEST_optimization_steps": 0,
+      "protocol": "Original hard gate and powers; mean per slot over both ranks of original TRAIN. Unseen slot uses its original corner.",
+      "train_slot_counts": [
+        11948,
+        10599,
+        1349,
+        0
+      ],
+      "train_mean_inward_yx_px": [
+        [
+          0.8910517098914033,
+          0.9613891076265388
+        ],
+        [
+          1.0468407577586092,
+          1.2164174697232455
+        ],
+        [
+          0.33203785573225536,
+          2.6183422391197255
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "test_slot_counts": [
+        3421,
+        3030,
+        391,
+        0
+      ],
+      "unseen_train_slots_1based": [
+        4
+      ],
+      "fallback_test_beams": 0,
+      "fallback_test_images": 0,
+      "canonical_score_max_abs_error": {
+        "on": 0.0,
+        "zero": 0.0
+      },
+      "n": 3421,
+      "correct": {
+        "zero": 2457,
+        "static": 2877,
+        "on": 3102
+      },
+      "static_to_on": {
+        "n": 3421,
+        "corrected": 271,
+        "harmed": 46,
+        "both_correct": 2831,
+        "both_wrong": 273,
+        "net_correct": 225,
+        "delta_pp": 6.577024261911721,
+        "correct_before": 2877,
+        "correct_after": 3102
+      },
+      "zero_to_static": {
+        "n": 3421,
+        "corrected": 692,
+        "harmed": 272,
+        "both_correct": 2185,
+        "both_wrong": 272,
+        "net_correct": 420,
+        "delta_pp": 12.277111955568547,
+        "correct_before": 2457,
+        "correct_after": 2877
+      },
+      "zero_to_on": {
+        "n": 3421,
+        "corrected": 734,
+        "harmed": 89,
+        "both_correct": 2368,
+        "both_wrong": 230,
+        "net_correct": 645,
+        "delta_pp": 18.85413621748027,
+        "correct_before": 2457,
+        "correct_after": 3102
+      }
+    },
+    "blood_s53_recoverable_offset": {
+      "run": "blood_s53_recoverable_offset",
+      "seed": 53,
+      "dataset": "blood",
+      "training_source": "a5ed9cd9524355308166c0c948f56bf5303e54f0",
+      "selected_epoch": 175,
+      "best_sha256": "c4216873a1c8b14b795d6cd0a97b0ecfda240164038c52611678a5983837637d",
+      "TRAIN_npz_sha256": "4509898f78cfe43e3b8064241833947410caf9b1b32f13c29a498e4537b06832",
+      "TEST_npz_sha256": "8f8e7fcf214aab3d635736aac923eb07cf3d934dc4a6c78bb43b8c09f2296855",
+      "source_sha256": "c6c5519cfed75b343772daac2f61fcfe759e436765c6fe326c3dce5fccaf314d",
+      "data": {
+        "manifest_sha256": "26ab322731705b9b421689db441c884dc2c2ec466de7d6d9424424731baedea9",
+        "index_sha256": "ebc387e95236cccec1a606f4d07279831d227af86fb6dfee9bfeb4169fe40b0d",
+        "archive_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+        "classes": [
+          "basophil",
+          "eosinophil",
+          "erythroblast",
+          "immature_granulocytes",
+          "lymphocyte",
+          "monocyte",
+          "neutrophil",
+          "platelet"
+        ],
+        "counts": {
+          "train": 11948,
+          "val": 1712,
+          "test": 3421
+        },
+        "pixel_hash_overlap_counts": {
+          "train_val": 0,
+          "train_test": 5,
+          "val_test": 1
+        },
+        "duplicate_hashes_within_split": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "patient_independence_verified": false,
+        "raw_cache_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+        "raw_pixel_and_label_alignment_checked": true
+      },
+      "gpu_uuid": "GPU-3f60d773-4dd8-d706-ef48-a4dfc5af6c55",
+      "archived_metadata_sha256": "d7fc208232ec7768433aaaa83139c6935f834dc685b1517aefe735d96cc67423",
+      "locked_selection_sha256": "e5041669c10e698d3d7952d4685a02f54de032662b9088b6e45261fa696804ae",
+      "TEST_optimization_steps": 0,
+      "protocol": "Original hard gate and powers; mean per slot over both ranks of original TRAIN. Unseen slot uses its original corner.",
+      "train_slot_counts": [
+        11948,
+        9674,
+        2274,
+        0
+      ],
+      "train_mean_inward_yx_px": [
+        [
+          0.02243382233320659,
+          0.9474800734524748
+        ],
+        [
+          0.9673906643577467,
+          0.6434733477756704
+        ],
+        [
+          1.0305066138060341,
+          0.974566252402496
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "test_slot_counts": [
+        3421,
+        2792,
+        629,
+        0
+      ],
+      "unseen_train_slots_1based": [
+        4
+      ],
+      "fallback_test_beams": 0,
+      "fallback_test_images": 0,
+      "canonical_score_max_abs_error": {
+        "on": 0.0,
+        "zero": 0.0
+      },
+      "n": 3421,
+      "correct": {
+        "zero": 2825,
+        "static": 3018,
+        "on": 3082
+      },
+      "static_to_on": {
+        "n": 3421,
+        "corrected": 113,
+        "harmed": 49,
+        "both_correct": 2969,
+        "both_wrong": 290,
+        "net_correct": 64,
+        "delta_pp": 1.870798012277112,
+        "correct_before": 3018,
+        "correct_after": 3082
+      },
+      "zero_to_static": {
+        "n": 3421,
+        "corrected": 396,
+        "harmed": 203,
+        "both_correct": 2622,
+        "both_wrong": 200,
+        "net_correct": 193,
+        "delta_pp": 5.641625255773166,
+        "correct_before": 2825,
+        "correct_after": 3018
+      },
+      "zero_to_on": {
+        "n": 3421,
+        "corrected": 370,
+        "harmed": 113,
+        "both_correct": 2712,
+        "both_wrong": 226,
+        "net_correct": 257,
+        "delta_pp": 7.512423268050278,
+        "correct_before": 2825,
+        "correct_after": 3082
+      }
+    }
+  },
+  "files_sha256": {
+    "kather_s37_recoverable_offset/manifest.json": "c5fe2996716d6453081679fcf6369723ed04ff51083c15381e1611f6ca48a1bc",
+    "kather_s37_recoverable_offset/predictions_test.npz": "55e4280146acd5e40f5e9ae202a906e6daf23a67fb1754d5976df5762800af02",
+    "kather_s37_recoverable_offset/summary.json": "8c94d044e2c1e49fbe7d1f95cb3e4af536e5327f3df33facdafd453b1f6934b1",
+    "kather_s53_recoverable_offset/manifest.json": "faf06f9a43e2c57cacee6ad7ccf2f8932ce806b1f9f628441b936da307dcf678",
+    "kather_s53_recoverable_offset/predictions_test.npz": "af4186d1af6c68b604c31c66f35188e6f9d6aab86bc8ace8938732e7a133e1f3",
+    "kather_s53_recoverable_offset/summary.json": "ca03ff8bea5836d422e875fac5e922c3826e4c3ec0c198bdcf33e83964c8f095",
+    "blood_s37_recoverable_offset/manifest.json": "e32db933c55430d1d545c25bcb0af46eb76efe24a529d17b20ac02983e821a81",
+    "blood_s37_recoverable_offset/predictions_test.npz": "31acae7e7c8bfcc22647a89c8f822670ecf5e677888da0bf45d8a42ffb7a8aad",
+    "blood_s37_recoverable_offset/summary.json": "b6d74de280aa9ce7477083f7bba47abd7d2df7040e1a569a07f6653d648a5f88",
+    "blood_s53_recoverable_offset/manifest.json": "d6128af0ca0071b1d66dd44683a0609fe814c94a7adb4cbaaed795121edeb5f4",
+    "blood_s53_recoverable_offset/predictions_test.npz": "9403fb2d5a156f5ceb9eb0c8a46ce305917f0a9b948f39037dc122bb9861b703",
+    "blood_s53_recoverable_offset/summary.json": "da43d97dc6d6bf845a5b7669bb671152a4a39b1b7e2d280bfe1d561cca4c3546",
+    "execution.json": "7c14186d74e4d4517a2c177325870ff26b41949bf24cae95a8a0664536c0f73b"
+  },
+  "remote_local_archive_sha256": "f584ccebc1c43942210b29c295aa4561e01d1784a50f4285b2ad7682a4f49424",
+  "exit": {
+    "source_file_sha256": "c6c5519cfed75b343772daac2f61fcfe759e436765c6fe326c3dce5fccaf314d",
+    "pids": [
+      423080,
+      423085,
+      423357,
+      423363
+    ],
+    "no_allocated_own_pid": true,
+    "device_by_seed": {
+      "37": "GPU-e8837b85-d55b-8e81-aaa5-ec1ac326932d",
+      "53": "GPU-3f60d773-4dd8-d706-ef48-a4dfc5af6c55"
+    }
+  }
+}
