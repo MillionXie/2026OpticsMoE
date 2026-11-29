@@ -6,10 +6,40 @@ from unittest.mock import patch
 
 import torch
 
-from .report_offset_trajectory import ARMS, EPOCHS, SEEDS, SPLITS, page, selection_breakdown, state_diff, trace_summary
+from .report_offset_trajectory import (
+    ARMS, EPOCHS, SEEDS, SPLITS, attach_slot_means, page, selection_breakdown, state_diff, trace_summary,
+)
+
+
+def static_fixture(seed):
+    name = f'kather_s{seed}_recoverable_offset'
+    effects = dict(n=3, both_correct=1, corrected=1, harmed=1, both_wrong=0,
+                   net_correct=0, delta_pp=0., correct_before=2, correct_after=2)
+    files = {k:f'{i+seed:064x}' for i,k in enumerate(
+        ('best_checkpoint.pt','metadata.json','selection_lock.json','predictions_train.npz','predictions_test.npz'))}
+    probe = dict(run=name, dataset='kather', seed=seed, training_source='abc', selected_epoch=1,
+                 best_sha256=files['best_checkpoint.pt'], archived_metadata_sha256=files['metadata.json'],
+                 locked_selection_sha256=files['selection_lock.json'], TRAIN_npz_sha256=files['predictions_train.npz'],
+                 TEST_npz_sha256=files['predictions_test.npz'], source_sha256='123', TEST_optimization_steps=0,
+                 n=3, correct=dict(zero=2, static=2, on=2), **{k:dict(effects) for k in ('zero_to_on','zero_to_static','static_to_on')})
+    run = dict(artifacts=files, selected_epoch=1, source='abc', splits=dict(test=dict(all_images=effects)))
+    return name, probe, run
 
 
 class TrajectoryEvidenceTest(unittest.TestCase):
+    def test_accept_static_means_only_for_the_locked_rows(self):
+        name, probe, run = static_fixture(37)
+        data = dict(kather={37:dict(recoverable_offset=run)})
+        receipt = dict(runs={name:probe}, exit=dict(source_file_sha256='123'))
+        attach_slot_means(data,receipt)
+        self.assertEqual(data['kather'][37]['static_slot_comparison']['static_to_on']['net_correct'],0)
+        for field,value in [('best_sha256','other checkpoint'),('TEST_npz_sha256','other TEST pixels'),
+                            ('selected_epoch',2),('TEST_optimization_steps',1)]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                attach_slot_means(data,dict(receipt,runs={name:dict(probe,**{field:value})}))
+        bad = dict(probe,static_to_on=dict(probe['static_to_on'],corrected=3))
+        with self.assertRaises(ValueError):
+            attach_slot_means(data,dict(receipt,runs={name:bad}))
     def test_epoch_anchoring(self):
         fixed, offset = [[{'test': {'correct': v}} for v in vals] for vals in ((600,540),(595,544))]
         evidence = selection_breakdown(fixed,offset,2,1)
@@ -68,12 +98,20 @@ class TrajectoryEvidenceTest(unittest.TestCase):
                         **{key:arm for key in ARMS})
         original_curve = [{k:dict(accuracy=.665) for k in ('train','validation','test')}]*EPOCHS
         with TemporaryDirectory() as temp, patch(f'{page.__module__}.read_json', return_value=original_curve):
-            page(dict(kather={seed:evidence for seed in SEEDS}), Path(temp), True)
+            data = dict(kather={seed:deepcopy(evidence) for seed in SEEDS})
+            page(data, Path(temp), True)
             html = (Path(temp)/'results.html').read_text('utf-8')
             self.assertIn('同权重禁移',html)
             self.assertIn('末轮 VAL 平台',html)
             self.assertIn('在边界及越界区域',html)
             self.assertIn('TRAIN images moving', (Path(temp)/'kather_trajectory.svg').read_text('utf-8'))
+            self.assertNotIn('逐图相对槽均值净增', html)
+            for seed,r in data['kather'].items():
+                r['static_slot_comparison'] = static_fixture(seed)[1]
+            page(data,Path(temp),True)
+            html = (Path(temp)/'results.html').read_text('utf-8')
+            self.assertIn('同权重每槽固定均值正确', html)
+            self.assertIn('+0/3 (+0.00 pp)', html)
 
 
 if __name__ == '__main__':

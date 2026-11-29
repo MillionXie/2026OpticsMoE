@@ -188,6 +188,41 @@ def analyze(run_root):
     return result
 
 
+def attach_slot_means(data, receipt):
+    """Bind the separately replayed static placements to each VAL-selected recovery model."""
+    expected = {f'{ds}_s{seed}_recoverable_offset' for ds, seeds in data.items() for seed in seeds}
+    require(set(receipt['runs']) == expected, 'Static slot audit does not cover the current recovery models')
+    for ds, seeds in data.items():
+        for seed, record in seeds.items():
+            name = f'{ds}_s{seed}_recoverable_offset'
+            row = receipt['runs'][name]
+            run = record['recoverable_offset']
+            files = run['artifacts']
+            digest_fields = {'best_sha256': 'best_checkpoint.pt', 'locked_selection_sha256': 'selection_lock.json',
+                             'archived_metadata_sha256': 'metadata.json', 'TRAIN_npz_sha256': 'predictions_train.npz',
+                             'TEST_npz_sha256': 'predictions_test.npz'}
+            require(row['run'] == name and row['dataset'] == ds and row['seed'] == seed
+                    and row['training_source'] == run['source'] and row['selected_epoch'] == run['selected_epoch']
+                    and all(row[key] == files[file] for key, file in digest_fields.items())
+                    and row['source_sha256'] == receipt['exit']['source_file_sha256']
+                    and row['TEST_optimization_steps'] == 0, 'Static audit checkpoint or prediction identity differs')
+            n = row['n']
+            counts = row['correct']
+            locked = run['splits']['test']['all_images']
+            require(n == locked['n'] and counts['on'] == locked['correct_after']
+                    and counts['zero'] == locked['correct_before'] and row['zero_to_on'] == locked,
+                    'Static audit original TEST outcomes differ')
+            for before, after in [('static','on'), ('zero','static')]:
+                effect = row[f'{before}_to_{after}']
+                joint = [effect[key] for key in ('both_correct', 'harmed', 'corrected', 'both_wrong')]
+                require(effect['n'] == n == sum(joint) and all(isinstance(v,int) and v >= 0 for v in joint)
+                        and joint[0]+joint[1] == effect['correct_before'] == counts[before]
+                        and joint[0]+joint[2] == effect['correct_after'] == counts[after]
+                        and joint[2]-joint[1] == effect['net_correct'] == counts[after]-counts[before],
+                        'Static audit paired TEST correct counts disagree')
+            record['static_slot_comparison'] = row
+
+
 def figures(ds, seeds, out):
     plt.rcParams.update({'svg.hashsalt':'T24-boundary', 'svg.fonttype':'none', 'font.size':9})
     fig, axes = plt.subplots(5,2,figsize=(10,11),sharex=True,constrained_layout=True)
@@ -262,10 +297,23 @@ def page(data, out, formal):
             legacy=r['offset']['splits']['test']['all_images']
             changes = (recovery['correct_after']-r['fixed']['correct']['test'],
                        recovery['correct_after']-legacy['correct_after'], recovery['net_correct'])
-            comparison.append([seed,*changes])
+            n=recovery['n']
+            comparison.append([seed,*(f'{delta:+}/{n}' for delta in changes)])
         chunks.extend(['<h3>跨种子检验</h3>',
-                       table(['种子','可恢复减固定，张','可恢复减旧裁剪复跑，张','可恢复同权重开关位置净收益，张'],comparison),
+                       table(['种子','可恢复减固定四角','可恢复减旧裁剪复跑','同权重逐图偏移减强制四角'],comparison),
                        '<p>前两列比较独立训练、按 VAL 选出的权重，末列只改变同一张图的落点。每列两个种子都大于零，才视为该项收益在这两个种子上同方向复现。</p>'])
+        if all('static_slot_comparison' in r for r in seeds.values()):
+            static_rows=[]
+            for seed,r in seeds.items():
+                s=r['static_slot_comparison']; n=s['n']; c=s['correct']; paired=s['static_to_on']
+                static_rows.append([seed, f"{r['fixed']['correct']['test']}/{n}",
+                                    *(f"{c[key]}/{n}" for key in ('zero','static','on')),
+                                    f"{paired['corrected']}/{n}",f"{paired['harmed']}/{n}",
+                                    f"{paired['net_correct']:+}/{n} ({100*paired['net_correct']/n:+.2f} pp)"])
+            chunks.extend(['<h3>同一获选权重，三种光斑放置方式</h3>',
+                           '<p>每个槽的固定偏移取其在原始 TRAIN 中所有入选光斑的平均位置；训练中从未入选的槽保留角点。三次推理采用相同的 TEST 图像、Top-2 槽位和功率。另列的普通四角基线使用独立训练的权重。</p>',
+                           table(['种子','普通四角基线正确','同权重强制四角正确','同权重每槽固定均值正确',
+                                  '同权重逐图偏移正确','逐图相对槽均值纠错','逐图相对槽均值新增错','逐图相对槽均值净增'],static_rows)])
         chunks.append(table(['种子','原选轮','复跑选轮','TRAIN 正确数相同轮','VAL 相同轮','TEST 相同轮','TEST 最大正确数差','最佳权重','末轮权重'],replay))
         chunks.append(f'<img src="{ds}_trajectory.svg" alt="准确率、移动率、偏移参数梯度轨迹">')
         figures(ds,seeds,out)
@@ -277,9 +325,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--runs',type=Path,help='Complete eight-run cohort. Omit to audit historical runs only.')
+    parser.add_argument('--static-slot-comparison',type=Path,help='Optional four-model frozen replay receipt; defaults to static_slot_comparison.json in the output folder if present.')
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     result=analyze(args.runs)
+    receipt=args.static_slot_comparison
+    if args.runs and receipt is None and (args.out/'static_slot_comparison.json').is_file():
+        receipt=args.out/'static_slot_comparison.json'
+    if receipt is not None:
+        require(args.runs is not None, 'Frozen slot comparisons require completed recovery models')
+        attach_slot_means(result,read_json(receipt))
     write_json(args.out/'results.json',dict(datasets=result,budget_epochs=EPOCHS,root=str(args.runs.name) if args.runs else None))
     page(result,args.out,args.runs is not None)
 
