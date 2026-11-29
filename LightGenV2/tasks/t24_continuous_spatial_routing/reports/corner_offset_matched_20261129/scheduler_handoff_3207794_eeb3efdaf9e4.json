@@ -1,0 +1,55 @@
+{
+  "allocated_descendants": [],
+  "handoff_helper_pid": 3347634,
+  "initial_target_epoch": 100,
+  "kernel": "5.15.0-139-generic",
+  "live_descendants": [],
+  "live_direct_children": [
+    3387380
+  ],
+  "lock_acquired_by_replacement": true,
+  "new_pid": 3547144,
+  "new_scheduler_commit": "eeb3efdaf9e47523a2d0be01f735ea4ee11458a3",
+  "observed_descendants": [
+    3387380
+  ],
+  "observed_new_cohort": {
+    "pid": 3547144,
+    "scheduler_commit": "eeb3efdaf9e47523a2d0be01f735ea4ee11458a3",
+    "source_commit": "4e67e385d7edac31c53ce499dca038372d39babb",
+    "stage": "train",
+    "state": "running",
+    "target_epoch": 100
+  },
+  "old_exited_utc": "2026-11-29T10:18:31+00:00",
+  "old_pid": 3207794,
+  "old_scheduler_commit": "4e67e385d7edac31c53ce499dca038372d39babb",
+  "old_start_ticks": 337107691,
+  "original_cohort": {
+    "pid": 3207794,
+    "source_commit": "4e67e385d7edac31c53ce499dca038372d39babb",
+    "stage": "train",
+    "state": "running",
+    "target_epoch": 100
+  },
+  "pause_trigger": "no_live_direct_child",
+  "reason": "Preserve matched budgets while restoring safe shared-GPU slot admission",
+  "replacement_started_utc": "2026-11-29T10:18:31+00:00",
+  "requested_utc": "2026-11-29T09:13:05+00:00",
+  "signal_backend": "python_pidfd",
+  "source_file_sha256": {
+    "LightGenV2/tasks/t24_continuous_spatial_routing/configs/corner_offset_matched_20261129.json": "24cc62c2a98d2f5e19aced6dab1a92a55cb17712b3019d0eca8f4b5b3c807490",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/continue_matched.py": "ba4955a7a1f6e7eaa212bdf7474c38ee5daaf65f0475b550924abb2d2c5cba20",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/corner_offset.py": "9a947e62b3c649c9d8883fa7041bd9161e69325e0957015cd7472a212c540666",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/model.py": "3246cbca2d4509c7f17b5343e5b4554c9e91bbe76bcef31ba3ec406fc7d3feaa",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/run_corner_offset_cohort.py": "cee36b0f64ccdb98b08a50c0983acdbf9feb4257dc2e86efe37632746988e80c",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/run_longrun_cohort.py": "3a30d9366650efa5f66dfa336ed811ee774f101af3b25bd5906af7d178faf160",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/stability.py": "a43c2278404fc36404991b27720c444dbd4fc82bb8b29ef4b5e4571e5a7824b1",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/train.py": "1cf134f52b50df064c99b1f3eb95022a568f582b0b83eef3d4f2c39f09e70210",
+    "LightGenV2/tasks/t24_continuous_spatial_routing/train_corner_offset.py": "b4e2c78d95ba851c4012c433479c96cf33a870a5974358b4be8e3ab761f82028"
+  },
+  "stage": "complete",
+  "training_commit": "4e67e385d7edac31c53ce499dca038372d39babb",
+  "updated_utc": "2026-11-29T10:18:32+00:00",
+  "wait_idle": true
+}

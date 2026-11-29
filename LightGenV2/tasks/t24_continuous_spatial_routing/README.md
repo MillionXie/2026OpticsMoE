@@ -2,6 +2,17 @@
 
 ## 四角加可学习连续偏移
 
+**2026-11-29 实验完成。** 实验室 GPU 在 Kather 的 752 张及 Blood 的 3,421 张完整 TEST 上复现了四份四区域旧权重。偏移为零时，路由位置、门功率、捕获功率、CCD 特征、分类 logits 逐位一致，重放的类别概率也与存档逐位一致。正式实验的八个模型均从头训练 180 轮，在第 180 轮首次共同达到预设 VAL 平台。[零偏移核验](reports/corner_offset_matched_20261129/zero_offset_replay.json) · [逐轮 TRAIN、VAL、TEST 曲线及逐图对照](reports/corner_offset_matched_20261129/results.html)
+
+| 数据集 | 固定四角 TEST | 四角加偏移 TEST | 同一偏移权重关闭移动 TEST | 固定／偏移在共同末轮的 TEST |
+|---|---:|---:|---:|---:|
+| Kather2016 | 71.94% | 74.14% | 74.14% | 70.21%／70.41% |
+| BloodMNIST128 | 90.08% | 90.78% | 90.44% | 89.39%／89.58% |
+
+前三列取各自 VAL 获选权重，在种子 37、53 之间等权平均。Kather 两个偏移模型、Blood 种子 53 的获选权重在三份数据划分上的偏移均为零。Blood 种子 37 在 3,421 张测试图中有 1,499 张的左上角输入向右移动，331 张达到 1 像素，最大 2.70 像素。同权重同门功率下，开启移动后在这 331 张中纠错 29 张、新增错误 8 张，判对数从 271 升至 292；整份 TEST 纠错 50 张、新增错误 27 张。达到 1 像素的纠错中有 27 张是 `immature_granulocytes`。模拟入口面的单束光强质心复核显示，`test_2968` 向右移 1.73 像素后判对，`test_245` 向右移 1.77 像素后误判。第二个 Blood 种子未复现这一机制。[入口光强、原图与预测](reports/corner_offset_matched_20261129/explorer/entrance_fields_blood.svg) · [Blood 逐图查询](reports/corner_offset_matched_20261129/explorer/blood_test.html) · [全部入口场示例数据](reports/corner_offset_matched_20261129/entrance_fields.json)
+
+同一数据集内的配对组使用相同的原始图、初始化、样本顺序和更新数，每模型在 Kather 更新 19,800 步、Blood 更新 67,320 步。共享 GPU 的三次显存分配失败已按同一配置恢复，所有实验进程已退出。完整预测、权重、优化器状态、收敛判定和逐图结果均在本地及实验室按 SHA 归档。该固定 TEST 曾用于 T17 开发，Blood 原划分存在 5 个 TRAIN/TEST、1 个 VAL/TEST 重复像素哈希。[权重与预测清单](reports/corner_offset_matched_20261129/transfer.json) · [逐图文件清单](reports/corner_offset_matched_20261129/explorer_transfer.json) · [运行恢复及资源核验](reports/corner_offset_matched_20261129/scheduler_recovery.json)
+
 本对照保留原始四窗光学 Top‑2、两个获选槽位和原门功率。偏移组从每个获选探测窗的光强质心读取横纵两个一阶矩，用每槽每轴的偏置和斜率将落点向平面内部移动，每轴最多 32 像素。16 个校准量初值为零，与四区域组共享原有的四张参数初值。实数位置继续使用 T24 双线性平移，落点为两份 224×224 入射图在 478×478 专家面上的左上角坐标。零偏移复现原四区域，实际是否学到有益位移由同权重对照检验。
 
 先在实验室用四份历史验证集选中的四区域权重，对两个数据集的完整 TEST 核验零偏移前向。正式比较另从头训练 Kather、Blood × 四区域、可偏移四角 × 种子 37、53，共八组。每组第 100 轮起每 20 轮共同检查原来的三项 VAL 平台指标，全部通过时统一结束。仅 TRAIN 更新参数，VAL 选模，TEST 画曲线并在锁定后测量干预。每图用两束中较大的角点到新落点欧氏距离衡量移动；主阈值为 1 像素，辅助记录任何非零、8 和 16 像素。统计同一模型、同图同门功率下开启和关闭偏移的纠错、新增错误、正确保持、错误保持。[预先固定的对照设置](configs/corner_offset_matched_20261129.json)

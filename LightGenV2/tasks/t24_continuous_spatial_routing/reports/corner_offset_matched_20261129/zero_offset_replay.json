@@ -1,0 +1,197 @@
+{
+  "source": "4e67e385d7edac31c53ce499dca038372d39babb",
+  "arms": {
+    "kather_s37_fixed": {
+      "reference_best_sha256": "9e3b1a9ab06c81a77581f34258ff95c796087fe9853bdc82fa7226ae4ae94db5",
+      "reference_epoch": 111,
+      "admission_sha256": "8830f06cb2ed48a3feff43b88788796704a06d7273563923463748d821c8a06f",
+      "n": 752,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "kather_s37_offset": {
+      "reference_best_sha256": "9e3b1a9ab06c81a77581f34258ff95c796087fe9853bdc82fa7226ae4ae94db5",
+      "reference_epoch": 111,
+      "admission_sha256": "430d98c2e53507460bcfc33fc497c69334b84433bd29bca25201e37454742f47",
+      "n": 752,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "kather_s53_fixed": {
+      "reference_best_sha256": "14ac7a2c8e7aa3f64bda1b90174d1890bb7f315b11cb8687e73bca0b9af2bb28",
+      "reference_epoch": 136,
+      "admission_sha256": "cd0df8ec8eb7da5e2029ddc68935dce65e73e716f7a42545f2122dd5db00ad02",
+      "n": 752,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "kather_s53_offset": {
+      "reference_best_sha256": "14ac7a2c8e7aa3f64bda1b90174d1890bb7f315b11cb8687e73bca0b9af2bb28",
+      "reference_epoch": 136,
+      "admission_sha256": "6de64c675289728b95534af1a6c39c8076a2b12aa7719a957e010a31e8b47364",
+      "n": 752,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "blood_s37_fixed": {
+      "reference_best_sha256": "8992489fe67dac2226d49180a688e0cb2402f55f9fc4213473a4b6b8872b94fd",
+      "reference_epoch": 103,
+      "admission_sha256": "6767b55f056045197b4fef9abe9c19b0ecee44795a56a692b1c57df03ec79478",
+      "n": 3421,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "blood_s37_offset": {
+      "reference_best_sha256": "8992489fe67dac2226d49180a688e0cb2402f55f9fc4213473a4b6b8872b94fd",
+      "reference_epoch": 103,
+      "admission_sha256": "a03393108ec6833994fcf3935a86ef6a3b1220afca92ea7532ccda8010dcf864",
+      "n": 3421,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "blood_s53_fixed": {
+      "reference_best_sha256": "9b2533a1bd5bdddda6468156e94f57ae3d65918b734189aeb52d9312c7eedb98",
+      "reference_epoch": 152,
+      "admission_sha256": "4bf83022ca963fe2aca1b3e5af855df433d8f9e4d830844ead0a62c726433558",
+      "n": 3421,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    },
+    "blood_s53_offset": {
+      "reference_best_sha256": "9b2533a1bd5bdddda6468156e94f57ae3d65918b734189aeb52d9312c7eedb98",
+      "reference_epoch": 152,
+      "admission_sha256": "eade6f9d43cd3694284c244b88d2bee41e802cb63ab1265d6e1ada71f6b3a4dc",
+      "n": 3421,
+      "current_same_device_bitwise": {
+        "logits": true,
+        "ccd_features": true,
+        "positions": true,
+        "power": true,
+        "router_capture": true
+      },
+      "natural_zero_and_force_zero_verified": true,
+      "archived_reference_replay": {
+        "max_abs_probability_delta": 0.0,
+        "prediction_disagreements": 0,
+        "probabilities_bitwise_equal": true,
+        "route_max_abs_delta": {
+          "positions": 0.0,
+          "power": 0.0,
+          "router_capture": 0.0
+        }
+      }
+    }
+  }
+}

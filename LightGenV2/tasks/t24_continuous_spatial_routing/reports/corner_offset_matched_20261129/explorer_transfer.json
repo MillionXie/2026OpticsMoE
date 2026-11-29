@@ -1,0 +1,69 @@
+{
+  "files": {
+    "example_selection.json": {
+      "sha256": "6c742e3eaead1740e2a0fd787e235c1e4dc95bedd001bb300aec7b86b78637ab",
+      "bytes": 553
+    },
+    "explorer/blood_s37_train.csv": {
+      "sha256": "70ca5755dffa7ec1205b32691262c1fdf04ac940fb6ce0a7ba39f0355a278344",
+      "bytes": 2745713
+    },
+    "explorer/blood_s37_val.csv": {
+      "sha256": "eab80b9af5b57bafa89804390189eb362a6b83ded992235a9bf773ed6dc88091",
+      "bytes": 384134
+    },
+    "explorer/blood_s53_train.csv": {
+      "sha256": "76fe976f5fe9a80e5ef1595a48bfb03e41914596d261be1c5c3bbc2509bf7697",
+      "bytes": 2437482
+    },
+    "explorer/blood_s53_val.csv": {
+      "sha256": "9e9a1c795538daa69610866ddbcf3601cfa4fafa4d1faea77cae0c5f240a6fd5",
+      "bytes": 340322
+    },
+    "explorer/blood_test.csv": {
+      "sha256": "f9c3676c0589755a063fdc718a7ef4d023d29cea5c5e86b750f16b2344679252",
+      "bytes": 1466614
+    },
+    "explorer/blood_test.html": {
+      "sha256": "d5d54931c2aeaa174564dd7819a002a0a44af738a7a262c4b780199d3a066038",
+      "bytes": 513816
+    },
+    "explorer/entrance_fields_blood.svg": {
+      "sha256": "4b64e61d52accf3e104fee0f952d1056c75f744cf626384472f3de79eacb7826",
+      "bytes": 929417
+    },
+    "explorer/entrance_fields_kather.svg": {
+      "sha256": "bb39142b0d04f0af450d8790dc5716689a8ec6f97cd8046ce55ffd94228ed5a8",
+      "bytes": 1877
+    },
+    "explorer/examples_blood_s37.svg": {
+      "sha256": "ffcd7c43effdc5b5758ace8098b0fb5b9ed4373798a860e840d48e1e258e6a86",
+      "bytes": 261025
+    },
+    "explorer/kather_s37_train.csv": {
+      "sha256": "ad44e7a9aafd3d2840287ec7c72aa113db3893ab68ca38805ee8717095927fb2",
+      "bytes": 698594
+    },
+    "explorer/kather_s37_val.csv": {
+      "sha256": "9affa331f5a63819d6590e4a8ad288c7e0d97b2098318ae108e7d6318a750dca",
+      "bytes": 148515
+    },
+    "explorer/kather_s53_train.csv": {
+      "sha256": "bc91d5d791174b487317128f13b4205d7a1c07d18d9091171e3588630820c171",
+      "bytes": 704563
+    },
+    "explorer/kather_s53_val.csv": {
+      "sha256": "049bba29a0cdbf7e9e561a4589d26a13bebfb16510326c577ebbd0fec66eba45",
+      "bytes": 149789
+    },
+    "explorer/kather_test.csv": {
+      "sha256": "317bc9afedd18f0c44e385046e04d17160cfb71326c3d79b2be70e27ce7a80ed",
+      "bytes": 299444
+    },
+    "explorer/kather_test.html": {
+      "sha256": "1defb44e70699d1a051c97e225c38215269da8112e4c7df995afa2ebd765c824",
+      "bytes": 100500
+    }
+  },
+  "transfer": "local data copied to lab and verified by SHA256"
+}

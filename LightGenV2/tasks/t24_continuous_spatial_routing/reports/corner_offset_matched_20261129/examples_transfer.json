@@ -1,0 +1,72 @@
+{
+  "datasets": {
+    "blood": {
+      "data_manifest_sha256": "26ab322731705b9b421689db441c884dc2c2ec466de7d6d9424424731baedea9",
+      "file": "blood.npz",
+      "file_sha256": "346e4d9f2a223e047a2b388ce0abf24253d0e044b3dadc534aac87ac75e7ec11",
+      "image_shape": [
+        4,
+        128,
+        128,
+        3
+      ],
+      "index_sha256": "ebc387e95236cccec1a606f4d07279831d227af86fb6dfee9bfeb4169fe40b0d",
+      "original_test_count": 3421,
+      "raw_cache_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+      "rows": [
+        {
+          "id": "test_245",
+          "label": 6,
+          "pixel_sha256": "1f39a133044b2256799ea599513b0e68209bb79f3d743aaddca68dc42e5f8c5c",
+          "split_index": 245
+        },
+        {
+          "id": "test_809",
+          "label": 6,
+          "pixel_sha256": "685682c8ffa93b2590d591cca871e327c5f40289d5af782a9d02475ae942fa31",
+          "split_index": 809
+        },
+        {
+          "id": "test_1254",
+          "label": 6,
+          "pixel_sha256": "ec43a6eed32c3b6e2b495d50ec1775c269f702926a76b803e1879663d421ac1c",
+          "split_index": 1254
+        },
+        {
+          "id": "test_2968",
+          "label": 3,
+          "pixel_sha256": "cbfe0719a0bf3e2edc61a6a498e67d34c16a311521a202d8cb331e482875f0c8",
+          "split_index": 2968
+        }
+      ],
+      "selection_rows": 4,
+      "source_archive_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96"
+    },
+    "kather": {
+      "data_manifest_sha256": "f859b19f58b95eea781d6b9305ce064209fcb6b8c5f8637df5545913db22dcfd",
+      "file": "kather.npz",
+      "file_sha256": "454a5b228857a3d2a37df3b23c1fcf0debd614dc7d8f67fd37232b7c9a7fa01a",
+      "image_shape": [
+        0,
+        150,
+        150,
+        3
+      ],
+      "index_sha256": "0c55563ce242cb64f9cc6f2faae07d1b88bf1456b639fbcd6f74e2f387327d7b",
+      "original_test_count": 752,
+      "raw_cache_sha256": "b6d887d8dfc890f5829639b47dd63e7fe22d1fee100119617a36756e32631ce7",
+      "rows": [],
+      "selection_rows": 0,
+      "source_archive_sha256": "47756bfdb12c48870e8738dd601c7dfe8b116050399e69f4fe8b7bf082387f44"
+    }
+  },
+  "directory": "LightGenV2/tasks/t24_continuous_spatial_routing/runs/smoke/corner_offset_matched_20261129_examples",
+  "files": {
+    "blood.npz": "346e4d9f2a223e047a2b388ce0abf24253d0e044b3dadc534aac87ac75e7ec11",
+    "kather.npz": "454a5b228857a3d2a37df3b23c1fcf0debd614dc7d8f67fd37232b7c9a7fa01a",
+    "manifest.json": "2e02037b11a08958276e9b08391274c08124fe5bbd0bf7130fe86569765c3777"
+  },
+  "remote_local_archive_sha256": "9b04fb9c6aeb004a3dbcdbd9e5cd6d514808a7d9239c137ca9143e2095d0e282",
+  "remote_local_manifest_sha256": "2e02037b11a08958276e9b08391274c08124fe5bbd0bf7130fe86569765c3777",
+  "selection_sha256": "6c742e3eaead1740e2a0fd787e235c1e4dc95bedd001bb300aec7b86b78637ab"
+}

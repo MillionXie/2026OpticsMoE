@@ -1,0 +1,3 @@
+# Per-image exports are archived locally and at the lab with explorer_transfer.json.
+/explorer/
+/example_selection.json

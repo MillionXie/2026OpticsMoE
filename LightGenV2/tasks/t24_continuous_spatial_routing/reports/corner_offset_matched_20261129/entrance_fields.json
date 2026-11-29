@@ -1,0 +1,473 @@
+{
+  "plane": "Numerically rendered incident intensity on the first 478x478 phase plane, before propagation.",
+  "units": "Pixel-centre coordinates (y,x), positive down/right; ON minus same-checkpoint force-zero.",
+  "per_beam": "Render one selected input copy at unit power with the other set to zero.",
+  "coherent_pair": "Render both copies together with their archived gate powers before squaring.",
+  "intensity_total_variation": "Half the L1 distance between the two unit-integral intensity maps, range [0,1].",
+  "scope": "Selected moved TEST examples only. These simulations do not measure laboratory or downstream CCD motion.",
+  "selection_sha256": "6c742e3eaead1740e2a0fd787e235c1e4dc95bedd001bb300aec7b86b78637ab",
+  "source_commit": "4e67e385d7edac31c53ce499dca038372d39babb",
+  "rendering_sources": {
+    "LightGenV2/tasks/t24_continuous_spatial_routing/model.py": "3246cbca2d4509c7f17b5343e5b4554c9e91bbe76bcef31ba3ec406fc7d3feaa",
+    "LightGenV2/demo_check/pure_optical/models.py": "a9685984d1f80cdcf97dcaccb2beb1216e60575d91df8708144d6b3e360bb76c"
+  },
+  "audit_script_sha256": "415ee6b704ab6230aef7dbbaff0c7b71b43acf31f390676b64e6c81962b5c238",
+  "examples": [
+    {
+      "dataset": "blood",
+      "seed": 37,
+      "id": "test_2968",
+      "label": 3,
+      "split_index": 2968,
+      "outcome": "corrected",
+      "class_name": "immature_granulocytes",
+      "pixel_sha256": "cbfe0719a0bf3e2edc61a6a498e67d34c16a311521a202d8cb331e482875f0c8",
+      "checkpoint_sha256": "698cab8570aac207dc40872396ab24f7d57a210329a1bdeb08f751ae417e1380",
+      "predictions_sha256": "948ccc52f1647c8659b460fb1df8ff8ec5cec277d097147dee3ebe05684419ea",
+      "predicted_class_on": "immature_granulocytes",
+      "predicted_class_zero": "monocyte",
+      "prediction_on": 3,
+      "prediction_zero": 5,
+      "p_true_on": 0.92242830991745,
+      "p_true_zero": 0.2843952476978302,
+      "beams": [
+        {
+          "selected_rank": 1,
+          "gate_power": 0.6020449995994568,
+          "anchor_yx_px": [
+            0.0,
+            0.0
+          ],
+          "position_yx_px": [
+            0.0,
+            1.755547285079956
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            1.755547285079956
+          ],
+          "centroid_zero_yx_px": [
+            87.95492480374409,
+            92.03366124815875
+          ],
+          "centroid_on_yx_px": [
+            87.94917164670285,
+            93.76456044465819
+          ],
+          "centroid_delta_yx_px": [
+            -0.005753157041240797,
+            1.7308991964994362
+          ],
+          "commanded_distance_px": 1.755547285079956,
+          "centroid_distance_px": 1.73090875763523,
+          "centroid_minus_commanded_yx_px": [
+            -0.005753157041240797,
+            -0.02464808858051981
+          ],
+          "intensity_total_variation": 0.05132150710756961,
+          "corner_slot_1based": 1
+        },
+        {
+          "selected_rank": 2,
+          "gate_power": 0.3979550302028656,
+          "anchor_yx_px": [
+            0.0,
+            254.0
+          ],
+          "position_yx_px": [
+            0.0,
+            254.0
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "centroid_zero_yx_px": [
+            87.95492480374409,
+            346.03366124815875
+          ],
+          "centroid_on_yx_px": [
+            87.95492480374409,
+            346.03366124815875
+          ],
+          "centroid_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "commanded_distance_px": 0.0,
+          "centroid_distance_px": 0.0,
+          "centroid_minus_commanded_yx_px": [
+            0.0,
+            0.0
+          ],
+          "intensity_total_variation": 0.0,
+          "corner_slot_1based": 2
+        }
+      ],
+      "coherent_pair": {
+        "centroid_zero_yx_px": [
+          87.95492309315142,
+          193.11424424938937
+        ],
+        "centroid_on_yx_px": [
+          87.95146536610113,
+          194.36798268876169
+        ],
+        "centroid_delta_yx_px": [
+          -0.00345772705028935,
+          1.253738439372313
+        ],
+        "intensity_total_variation": 0.03123164920412877
+      }
+    },
+    {
+      "dataset": "blood",
+      "seed": 37,
+      "id": "test_245",
+      "label": 6,
+      "split_index": 245,
+      "outcome": "harmed",
+      "class_name": "neutrophil",
+      "pixel_sha256": "1f39a133044b2256799ea599513b0e68209bb79f3d743aaddca68dc42e5f8c5c",
+      "checkpoint_sha256": "698cab8570aac207dc40872396ab24f7d57a210329a1bdeb08f751ae417e1380",
+      "predictions_sha256": "948ccc52f1647c8659b460fb1df8ff8ec5cec277d097147dee3ebe05684419ea",
+      "predicted_class_on": "immature_granulocytes",
+      "predicted_class_zero": "neutrophil",
+      "prediction_on": 3,
+      "prediction_zero": 6,
+      "p_true_on": 0.4145177900791168,
+      "p_true_zero": 0.7766251564025879,
+      "beams": [
+        {
+          "selected_rank": 1,
+          "gate_power": 0.6438314914703369,
+          "anchor_yx_px": [
+            0.0,
+            0.0
+          ],
+          "position_yx_px": [
+            0.0,
+            1.7456281185150146
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            1.7456281185150146
+          ],
+          "centroid_zero_yx_px": [
+            88.40997167174443,
+            89.60550816371268
+          ],
+          "centroid_on_yx_px": [
+            88.38192660432951,
+            91.37368328905495
+          ],
+          "centroid_delta_yx_px": [
+            -0.028045067414922187,
+            1.7681751253422675
+          ],
+          "commanded_distance_px": 1.7456281185150146,
+          "centroid_distance_px": 1.7683975230941291,
+          "centroid_minus_commanded_yx_px": [
+            -0.028045067414922187,
+            0.022547006827252858
+          ],
+          "intensity_total_variation": 0.043010915276875374,
+          "corner_slot_1based": 1
+        },
+        {
+          "selected_rank": 2,
+          "gate_power": 0.3561685085296631,
+          "anchor_yx_px": [
+            0.0,
+            254.0
+          ],
+          "position_yx_px": [
+            0.0,
+            254.0
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "centroid_zero_yx_px": [
+            88.40997167174443,
+            343.60550816371267
+          ],
+          "centroid_on_yx_px": [
+            88.40997167174443,
+            343.60550816371267
+          ],
+          "centroid_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "commanded_distance_px": 0.0,
+          "centroid_distance_px": 0.0,
+          "centroid_minus_commanded_yx_px": [
+            0.0,
+            0.0
+          ],
+          "intensity_total_variation": 0.0,
+          "corner_slot_1based": 2
+        }
+      ],
+      "coherent_pair": {
+        "centroid_zero_yx_px": [
+          88.40997332538979,
+          180.0723055781675
+        ],
+        "centroid_on_yx_px": [
+          88.391934634991,
+          181.37980043636475
+        ],
+        "centroid_delta_yx_px": [
+          -0.018038690398782364,
+          1.3074948581972592
+        ],
+        "intensity_total_variation": 0.027951960577836756
+      }
+    },
+    {
+      "dataset": "blood",
+      "seed": 37,
+      "id": "test_1254",
+      "label": 6,
+      "split_index": 1254,
+      "outcome": "both_correct",
+      "class_name": "neutrophil",
+      "pixel_sha256": "ec43a6eed32c3b6e2b495d50ec1775c269f702926a76b803e1879663d421ac1c",
+      "checkpoint_sha256": "698cab8570aac207dc40872396ab24f7d57a210329a1bdeb08f751ae417e1380",
+      "predictions_sha256": "948ccc52f1647c8659b460fb1df8ff8ec5cec277d097147dee3ebe05684419ea",
+      "predicted_class_on": "neutrophil",
+      "predicted_class_zero": "neutrophil",
+      "prediction_on": 6,
+      "prediction_zero": 6,
+      "p_true_on": 0.9906424880027771,
+      "p_true_zero": 0.9949588179588318,
+      "beams": [
+        {
+          "selected_rank": 1,
+          "gate_power": 0.6448552012443542,
+          "anchor_yx_px": [
+            0.0,
+            0.0
+          ],
+          "position_yx_px": [
+            0.0,
+            1.2733581066131592
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            1.2733581066131592
+          ],
+          "centroid_zero_yx_px": [
+            87.11174851362185,
+            88.97416950023332
+          ],
+          "centroid_on_yx_px": [
+            87.07991780570815,
+            90.27755972429986
+          ],
+          "centroid_delta_yx_px": [
+            -0.031830707913698575,
+            1.303390224066547
+          ],
+          "commanded_distance_px": 1.2733581066131592,
+          "centroid_distance_px": 1.3037788425030261,
+          "centroid_minus_commanded_yx_px": [
+            -0.031830707913698575,
+            0.03003211745338774
+          ],
+          "intensity_total_variation": 0.03364497325985216,
+          "corner_slot_1based": 1
+        },
+        {
+          "selected_rank": 2,
+          "gate_power": 0.35514476895332336,
+          "anchor_yx_px": [
+            0.0,
+            254.0
+          ],
+          "position_yx_px": [
+            0.0,
+            254.0
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "centroid_zero_yx_px": [
+            87.11174851362185,
+            342.97416950023336
+          ],
+          "centroid_on_yx_px": [
+            87.11174851362185,
+            342.97416950023336
+          ],
+          "centroid_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "commanded_distance_px": 0.0,
+          "centroid_distance_px": 0.0,
+          "centroid_minus_commanded_yx_px": [
+            0.0,
+            0.0
+          ],
+          "intensity_total_variation": 0.0,
+          "corner_slot_1based": 2
+        }
+      ],
+      "coherent_pair": {
+        "centroid_zero_yx_px": [
+          87.11174844425054,
+          179.18094307800214
+        ],
+        "centroid_on_yx_px": [
+          87.09124447121226,
+          180.19751542345145
+        ],
+        "centroid_delta_yx_px": [
+          -0.02050397303827367,
+          1.0165723454493047
+        ],
+        "intensity_total_variation": 0.02196270262362169
+      }
+    },
+    {
+      "dataset": "blood",
+      "seed": 37,
+      "id": "test_809",
+      "label": 6,
+      "split_index": 809,
+      "outcome": "both_wrong",
+      "class_name": "neutrophil",
+      "pixel_sha256": "685682c8ffa93b2590d591cca871e327c5f40289d5af782a9d02475ae942fa31",
+      "checkpoint_sha256": "698cab8570aac207dc40872396ab24f7d57a210329a1bdeb08f751ae417e1380",
+      "predictions_sha256": "948ccc52f1647c8659b460fb1df8ff8ec5cec277d097147dee3ebe05684419ea",
+      "predicted_class_on": "immature_granulocytes",
+      "predicted_class_zero": "immature_granulocytes",
+      "prediction_on": 3,
+      "prediction_zero": 3,
+      "p_true_on": 0.13373930752277374,
+      "p_true_zero": 0.4015601873397827,
+      "beams": [
+        {
+          "selected_rank": 1,
+          "gate_power": 0.6377776861190796,
+          "anchor_yx_px": [
+            0.0,
+            0.0
+          ],
+          "position_yx_px": [
+            0.0,
+            1.771867036819458
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            1.771867036819458
+          ],
+          "centroid_zero_yx_px": [
+            87.41546785390534,
+            90.30738138970555
+          ],
+          "centroid_on_yx_px": [
+            87.38817041474928,
+            92.10456001389439
+          ],
+          "centroid_delta_yx_px": [
+            -0.02729743915605809,
+            1.797178624188831
+          ],
+          "commanded_distance_px": 1.771867036819458,
+          "centroid_distance_px": 1.797385923341378,
+          "centroid_minus_commanded_yx_px": [
+            -0.02729743915605809,
+            0.025311587369373
+          ],
+          "intensity_total_variation": 0.04315392173244331,
+          "corner_slot_1based": 1
+        },
+        {
+          "selected_rank": 2,
+          "gate_power": 0.362222284078598,
+          "anchor_yx_px": [
+            0.0,
+            254.0
+          ],
+          "position_yx_px": [
+            0.0,
+            254.0
+          ],
+          "commanded_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "centroid_zero_yx_px": [
+            87.41546581425023,
+            344.307382487676
+          ],
+          "centroid_on_yx_px": [
+            87.41546581425023,
+            344.307382487676
+          ],
+          "centroid_delta_yx_px": [
+            0.0,
+            0.0
+          ],
+          "commanded_distance_px": 0.0,
+          "centroid_distance_px": 0.0,
+          "centroid_minus_commanded_yx_px": [
+            0.0,
+            0.0
+          ],
+          "intensity_total_variation": 0.0,
+          "corner_slot_1based": 2
+        }
+      ],
+      "coherent_pair": {
+        "centroid_zero_yx_px": [
+          87.41546666108022,
+          182.3118480848764
+        ],
+        "centroid_on_yx_px": [
+          87.39807512237701,
+          183.61609126453178
+        ],
+        "centroid_delta_yx_px": [
+          -0.017391538703208198,
+          1.3042431796553728
+        ],
+        "intensity_total_variation": 0.027758979188522492
+      }
+    }
+  ],
+  "figures": {
+    "kather": {
+      "file": "entrance_fields_kather.svg",
+      "sha256": "bb39142b0d04f0af450d8790dc5716689a8ec6f97cd8046ce55ffd94228ed5a8",
+      "seed_id_pairs": [],
+      "seeds_without_moved_example": [
+        37,
+        53
+      ]
+    },
+    "blood": {
+      "file": "entrance_fields_blood.svg",
+      "sha256": "4b64e61d52accf3e104fee0f952d1056c75f744cf626384472f3de79eacb7826",
+      "seed_id_pairs": [
+        [
+          37,
+          "test_2968"
+        ],
+        [
+          37,
+          "test_245"
+        ]
+      ],
+      "seeds_without_moved_example": [
+        53
+      ]
+    }
+  }
+}
