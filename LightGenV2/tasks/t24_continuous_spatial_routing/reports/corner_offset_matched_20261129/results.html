@@ -18,6 +18,9 @@ label{display:inline-block;margin:0 12px 8px 0}input,select,button{font:inherit;
 <p><a href="explorer/kather_test.html">按原始 ID、真实类别和纠错结果查询全部 TEST 图像</a> · <a href="explorer/kather_test.csv">下载逐测试图的两束坐标、功率及三种预测</a></p>
 <h3>偏移前后的入口光强</h3><p>两幅光强图使用同一色标。差图单列色标，红色表示局部光强增加，蓝色表示减少。图中每束的位移来自第一相位面入口光强的质心。</p>
 <a href="explorer/entrance_fields_kather.svg"><img src="explorer/entrance_fields_kather.svg" alt="原图、固定与偏移入口光强、光强差值和两束质心位移"></a>
+<h3>完整 TEST 上的实际质心位移</h3><p>逐图比较两束光各自在第一相位面入口的强度质心。下表纳入至少一束质心位移达到 1 像素的图像。</p>
+<div class="scroll"><table><thead><tr><th>种子</th><th>图像数</th><th>纠错</th><th>新增错误</th><th>净多判对</th></tr></thead><tbody><tr><td>37</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>53</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p><a href="entrance_population/population_test.csv">下载全部测试 ID、两束质心位移、路由坐标及预测</a></p>
 <h2>BloodMNIST128</h2><h3>独立训练的两种路由</h3><p>各种子单独选模，然后等权计算准确率（%）。</p>
 <div class="scroll"><table><thead><tr><th>路由</th><th>获选 TRAIN</th><th>获选 VAL</th><th>获选 TEST</th><th>末轮 TRAIN</th><th>末轮 VAL</th><th>末轮 TEST</th></tr></thead><tbody><tr><td>固定四角</td><td>98.43</td><td>90.86</td><td>90.08</td><td>98.78</td><td>89.34</td><td>89.39</td></tr><tr><td>四角＋偏移</td><td>98.98</td><td>91.15</td><td>90.78</td><td>98.89</td><td>89.78</td><td>89.58</td></tr></tbody></table></div>
 <details><summary>逐个种子的成绩</summary><div class="scroll"><table><thead><tr><th>路由</th><th>种子</th><th>获选轮次</th><th>TRAIN</th><th>VAL</th><th>TEST</th><th>末轮 TEST</th></tr></thead><tbody><tr><td>fixed</td><td>37</td><td>103</td><td>97.63</td><td>90.89</td><td>90.41</td><td>89.89</td></tr><tr><td>offset</td><td>37</td><td>108</td><td>98.46</td><td>90.83</td><td>90.68</td><td>89.97</td></tr><tr><td>fixed</td><td>53</td><td>152</td><td>99.22</td><td>90.83</td><td>89.74</td><td>88.89</td></tr><tr><td>offset</td><td>53</td><td>149</td><td>99.51</td><td>91.47</td><td>90.88</td><td>89.18</td></tr></tbody></table></div></details>
@@ -35,4 +38,7 @@ label{display:inline-block;margin:0 12px 8px 0}input,select,button{font:inherit;
 <img src="explorer/examples_blood_s37.svg" alt="真实 TEST 图像与两束输入的位移">
 <h3>偏移前后的入口光强</h3><p>两幅光强图使用同一色标。差图单列色标，红色表示局部光强增加，蓝色表示减少。图中每束的位移来自第一相位面入口光强的质心。</p>
 <a href="explorer/entrance_fields_blood.svg"><img src="explorer/entrance_fields_blood.svg" alt="原图、固定与偏移入口光强、光强差值和两束质心位移"></a>
+<h3>完整 TEST 上的实际质心位移</h3><p>逐图比较两束光各自在第一相位面入口的强度质心。下表纳入至少一束质心位移达到 1 像素的图像。</p>
+<div class="scroll"><table><thead><tr><th>种子</th><th>图像数</th><th>纠错</th><th>新增错误</th><th>净多判对</th></tr></thead><tbody><tr><td>37</td><td>331</td><td>29</td><td>8</td><td>21</td></tr><tr><td>53</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p><a href="entrance_population/population_test.csv">下载全部测试 ID、两束质心位移、路由坐标及预测</a></p>
 <p>同权重开关比较给出该次推理改变落点的实际结果。独立四角和偏移模型的权重分别受各自完整训练过程影响。两个种子内评估的图像相同，计数按种子分别列出。TEST 曾用于先前 T17 开发；Blood 原划分有 5 个 TRAIN/TEST、1 个 VAL/TEST 重复像素哈希。落点和位移来自数值光学仿真。</p></main></html>

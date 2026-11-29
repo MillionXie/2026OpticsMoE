@@ -16042,7 +16042,31 @@
         "source_archive_sha256": "47756bfdb12c48870e8738dd601c7dfe8b116050399e69f4fe8b7bf082387f44",
         "figures": []
       },
-      "entrance_field_figure": "entrance_fields_kather.svg"
+      "entrance_field_figure": "entrance_fields_kather.svg",
+      "centroid_ge1": {
+        "37": {
+          "n": 0,
+          "corrected": 0,
+          "harmed": 0,
+          "both_correct": 0,
+          "both_wrong": 0,
+          "net_correct": 0,
+          "delta_pp": null,
+          "correct_before": 0,
+          "correct_after": 0
+        },
+        "53": {
+          "n": 0,
+          "corrected": 0,
+          "harmed": 0,
+          "both_correct": 0,
+          "both_wrong": 0,
+          "net_correct": 0,
+          "delta_pp": null,
+          "correct_before": 0,
+          "correct_after": 0
+        }
+      }
     },
     "blood": {
       "runs": [
@@ -32084,7 +32108,31 @@
           "examples_blood_s37.svg"
         ]
       },
-      "entrance_field_figure": "entrance_fields_blood.svg"
+      "entrance_field_figure": "entrance_fields_blood.svg",
+      "centroid_ge1": {
+        "37": {
+          "n": 331,
+          "corrected": 29,
+          "harmed": 8,
+          "both_correct": 263,
+          "both_wrong": 31,
+          "net_correct": 21,
+          "delta_pp": 6.3444108761329305,
+          "correct_before": 271,
+          "correct_after": 292
+        },
+        "53": {
+          "n": 0,
+          "corrected": 0,
+          "harmed": 0,
+          "both_correct": 0,
+          "both_wrong": 0,
+          "net_correct": 0,
+          "delta_pp": null,
+          "correct_before": 0,
+          "correct_after": 0
+        }
+      }
     }
   },
   "non_git_explorer_files": {

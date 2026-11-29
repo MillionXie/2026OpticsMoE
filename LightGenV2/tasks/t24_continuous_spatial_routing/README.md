@@ -11,6 +11,8 @@
 
 前三列取各自 VAL 获选权重，在种子 37、53 之间等权平均。Kather 两个偏移模型、Blood 种子 53 的获选权重在三份数据划分上的偏移均为零。Blood 种子 37 在 3,421 张测试图中有 1,499 张的左上角输入向右移动，331 张达到 1 像素，最大 2.70 像素。同权重同门功率下，开启移动后在这 331 张中纠错 29 张、新增错误 8 张，判对数从 271 升至 292；整份 TEST 纠错 50 张、新增错误 27 张。达到 1 像素的纠错中有 27 张是 `immature_granulocytes`。模拟入口面的单束光强质心复核显示，`test_2968` 向右移 1.73 像素后判对，`test_245` 向右移 1.77 像素后误判。第二个 Blood 种子未复现这一机制。[入口光强、原图与预测](reports/corner_offset_matched_20261129/explorer/entrance_fields_blood.svg) · [Blood 逐图查询](reports/corner_offset_matched_20261129/explorer/blood_test.html) · [全部入口场示例数据](reports/corner_offset_matched_20261129/entrance_fields.json)
 
+完整 TEST 的入口光强复核覆盖 8,346 条图像与种子配对记录。Blood 种子 37 的 1,499 束非零落点均重新渲染了开关前后的光场，实际质心位移达到 1 像素的 331 张恰好与按落点坐标统计的 331 张相同。最大质心位移为 2.72 像素。[全部图像 ID、两束坐标与质心位移、三种预测](reports/corner_offset_matched_20261129/entrance_population/population_test.csv)
+
 同一数据集内的配对组使用相同的原始图、初始化、样本顺序和更新数，每模型在 Kather 更新 19,800 步、Blood 更新 67,320 步。共享 GPU 的三次显存分配失败已按同一配置恢复，所有实验进程已退出。完整预测、权重、优化器状态、收敛判定和逐图结果均在本地及实验室按 SHA 归档。该固定 TEST 曾用于 T17 开发，Blood 原划分存在 5 个 TRAIN/TEST、1 个 VAL/TEST 重复像素哈希。[权重与预测清单](reports/corner_offset_matched_20261129/transfer.json) · [逐图文件清单](reports/corner_offset_matched_20261129/explorer_transfer.json) · [运行恢复及资源核验](reports/corner_offset_matched_20261129/scheduler_recovery.json)
 
 本对照保留原始四窗光学 Top‑2、两个获选槽位和原门功率。偏移组从每个获选探测窗的光强质心读取横纵两个一阶矩，用每槽每轴的偏置和斜率将落点向平面内部移动，每轴最多 32 像素。16 个校准量初值为零，与四区域组共享原有的四张参数初值。实数位置继续使用 T24 双线性平移，落点为两份 224×224 入射图在 478×478 专家面上的左上角坐标。零偏移复现原四区域，实际是否学到有益位移由同权重对照检验。

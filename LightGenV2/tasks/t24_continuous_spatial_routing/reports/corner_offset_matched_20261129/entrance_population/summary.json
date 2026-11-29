@@ -1,0 +1,855 @@
+{
+  "source_commit": "4e67e385d7edac31c53ce499dca038372d39babb",
+  "common_epoch": 180,
+  "split": "test",
+  "cpu": true,
+  "torch": "2.6.0+cu124",
+  "geometry": "Unit-power single-copy intensity on the simulated first phase plane; y down, x right, in pixels.",
+  "measurement": "ON minus same-checkpoint forced-zero centroid. Exactly equal placements give identical unit-gate fields.",
+  "threshold": "Per-image maximum Euclidean distance of the two individual intensity centroids; >= is inclusive.",
+  "tolerance_px": 1e-06,
+  "tolerance_use": "Sensitivity count only. No rounding or tolerance changes >=1, >=8 or >=16.",
+  "labels": "Labels used after field measurement solely for identity checks and classification counts.",
+  "fixed_control": "Independently trained VAL-selected fixed checkpoint, evaluated on the same original TEST IDs.",
+  "cohort_status_sha256": "551891af49777f362e193a42bf02a94056c4decae1197617e5102563fe8589f6",
+  "decision_sha256": "3ad75daa1ef045699914977c7b65acd315883a8b74b8c1ed0a761480a95f513b",
+  "render_source_sha256": {
+    "LightGenV2/tasks/t24_continuous_spatial_routing/model.py": "3246cbca2d4509c7f17b5343e5b4554c9e91bbe76bcef31ba3ec406fc7d3feaa",
+    "LightGenV2/demo_check/pure_optical/models.py": "a9685984d1f80cdcf97dcaccb2beb1216e60575d91df8708144d6b3e360bb76c"
+  },
+  "audit_sha256": "559f379e94880ec0752e09df87597eb6f5c73d07a2c72fafe451a0f802db217e",
+  "datasets": {
+    "kather": {
+      "data": {
+        "manifest_sha256": "f859b19f58b95eea781d6b9305ce064209fcb6b8c5f8637df5545913db22dcfd",
+        "index_sha256": "0c55563ce242cb64f9cc6f2faae07d1b88bf1456b639fbcd6f74e2f387327d7b",
+        "archive_sha256": "47756bfdb12c48870e8738dd601c7dfe8b116050399e69f4fe8b7bf082387f44",
+        "classes": [
+          "01_TUMOR",
+          "02_STROMA",
+          "03_COMPLEX",
+          "04_LYMPHO",
+          "05_DEBRIS",
+          "06_MUCOSA",
+          "07_ADIPOSE",
+          "08_EMPTY"
+        ],
+        "counts": {
+          "train": 3496,
+          "val": 752,
+          "test": 752
+        },
+        "pixel_hash_overlap_counts": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "duplicate_hashes_within_split": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "patient_independence_verified": false,
+        "raw_cache_sha256": "b6d887d8dfc890f5829639b47dd63e7fe22d1fee100119617a36756e32631ce7",
+        "raw_pixel_and_label_alignment_checked": true
+      },
+      "seeds": {
+        "37": {
+          "artifacts": {
+            "fixed": {
+              "epoch": 111,
+              "optimizer_steps": 19800,
+              "best_sha256": "21529860bdba706273937e86ebc5aa6645c0600d07c5dc85777da28b68c38792",
+              "test_sha256": "7e13e67a3dcd4c2375d171b6e63eda391462b865b3ff72d8e16aa4b9d01cfe30"
+            },
+            "offset": {
+              "epoch": 106,
+              "optimizer_steps": 19800,
+              "best_sha256": "0bdc9b611a04736bb1ec76ea43264d145192d4cdb99d25f4205be165cbee05b7",
+              "test_sha256": "b770ba54532362cf7c9cb1b167af5ee352e1f438e320bdae4d2367f62fe958cc"
+            }
+          },
+          "budget": {
+            "total_test_images": 752,
+            "total_beams": 1504,
+            "exact_equal_placement_beams": 1504,
+            "nonzero_command_beams": 0,
+            "unique_images_encoded": 0,
+            "original_image_encode_presentations": 0,
+            "unit_gate_face_renders": 0,
+            "classification_forwards": 0,
+            "optimizer_steps": 0
+          },
+          "commanded": {
+            "all": {
+              "n": 752,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 534,
+              "both_wrong": 218,
+              "net_correct": 0,
+              "delta_pp": 0.0,
+              "correct_before": 534,
+              "correct_after": 534
+            },
+            "nonzero": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "gt_tolerance": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge1": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 1504,
+              "nonzero": 0,
+              "gt_tolerance": 0,
+              "ge1": 0,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 0.0
+          },
+          "centroid": {
+            "all": {
+              "n": 752,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 534,
+              "both_wrong": 218,
+              "net_correct": 0,
+              "delta_pp": 0.0,
+              "correct_before": 534,
+              "correct_after": 534
+            },
+            "nonzero": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "gt_tolerance": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge1": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 1504,
+              "nonzero": 0,
+              "gt_tolerance": 0,
+              "ge1": 0,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 0.0
+          },
+          "actual_vs_commanded_ge1": {
+            "both_ge1": 0,
+            "actual_only": 0,
+            "commanded_only": 0,
+            "neither_ge1": 752,
+            "actual_within_tolerance_of_cutoff": 0,
+            "maximum_vector_disagreement_px": 0.0
+          }
+        },
+        "53": {
+          "artifacts": {
+            "fixed": {
+              "epoch": 136,
+              "optimizer_steps": 19800,
+              "best_sha256": "933a357cdbe18c243f4c90fcd40496935cd98279cc8e5f2d240cf9d8627fd4e5",
+              "test_sha256": "47342356fa28dc2133d3e7cf6a6966736d86dd233fca6182177a6dd0a62b00da"
+            },
+            "offset": {
+              "epoch": 48,
+              "optimizer_steps": 19800,
+              "best_sha256": "5c8ac6de67abfda93afe7763a1a08deb317a2cd4b308c5a0acc98fc39043c797",
+              "test_sha256": "b2315ea844d6a6a61c2663add343869926dbfae8bb07c488e2beed424ecde182"
+            }
+          },
+          "budget": {
+            "total_test_images": 752,
+            "total_beams": 1504,
+            "exact_equal_placement_beams": 1504,
+            "nonzero_command_beams": 0,
+            "unique_images_encoded": 0,
+            "original_image_encode_presentations": 0,
+            "unit_gate_face_renders": 0,
+            "classification_forwards": 0,
+            "optimizer_steps": 0
+          },
+          "commanded": {
+            "all": {
+              "n": 752,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 581,
+              "both_wrong": 171,
+              "net_correct": 0,
+              "delta_pp": 0.0,
+              "correct_before": 581,
+              "correct_after": 581
+            },
+            "nonzero": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "gt_tolerance": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge1": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 1504,
+              "nonzero": 0,
+              "gt_tolerance": 0,
+              "ge1": 0,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 0.0
+          },
+          "centroid": {
+            "all": {
+              "n": 752,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 581,
+              "both_wrong": 171,
+              "net_correct": 0,
+              "delta_pp": 0.0,
+              "correct_before": 581,
+              "correct_after": 581
+            },
+            "nonzero": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "gt_tolerance": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge1": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 1504,
+              "nonzero": 0,
+              "gt_tolerance": 0,
+              "ge1": 0,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 0.0
+          },
+          "actual_vs_commanded_ge1": {
+            "both_ge1": 0,
+            "actual_only": 0,
+            "commanded_only": 0,
+            "neither_ge1": 752,
+            "actual_within_tolerance_of_cutoff": 0,
+            "maximum_vector_disagreement_px": 0.0
+          }
+        }
+      }
+    },
+    "blood": {
+      "data": {
+        "manifest_sha256": "26ab322731705b9b421689db441c884dc2c2ec466de7d6d9424424731baedea9",
+        "index_sha256": "ebc387e95236cccec1a606f4d07279831d227af86fb6dfee9bfeb4169fe40b0d",
+        "archive_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+        "classes": [
+          "basophil",
+          "eosinophil",
+          "erythroblast",
+          "immature_granulocytes",
+          "lymphocyte",
+          "monocyte",
+          "neutrophil",
+          "platelet"
+        ],
+        "counts": {
+          "train": 11948,
+          "val": 1712,
+          "test": 3421
+        },
+        "pixel_hash_overlap_counts": {
+          "train_val": 0,
+          "train_test": 5,
+          "val_test": 1
+        },
+        "duplicate_hashes_within_split": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "patient_independence_verified": false,
+        "raw_cache_sha256": "2c2c2a1787db749abcac06779eb6988c2a3919445f01617ada7fe1468828fa96",
+        "raw_pixel_and_label_alignment_checked": true
+      },
+      "seeds": {
+        "37": {
+          "artifacts": {
+            "fixed": {
+              "epoch": 103,
+              "optimizer_steps": 67320,
+              "best_sha256": "80b2c2320ccb4ac9ff6e4ef14efd68aac9c4c601b46ab5696ba2ef17842881dd",
+              "test_sha256": "317b80f7e05d5f5c028b7e7897ebfceb293d68d7d0154be994e2b1567b942049"
+            },
+            "offset": {
+              "epoch": 108,
+              "optimizer_steps": 67320,
+              "best_sha256": "698cab8570aac207dc40872396ab24f7d57a210329a1bdeb08f751ae417e1380",
+              "test_sha256": "948ccc52f1647c8659b460fb1df8ff8ec5cec277d097147dee3ebe05684419ea"
+            }
+          },
+          "budget": {
+            "total_test_images": 3421,
+            "total_beams": 6842,
+            "exact_equal_placement_beams": 5343,
+            "nonzero_command_beams": 1499,
+            "unique_images_encoded": 1499,
+            "original_image_encode_presentations": 1499,
+            "unit_gate_face_renders": 2998,
+            "classification_forwards": 0,
+            "optimizer_steps": 0
+          },
+          "commanded": {
+            "all": {
+              "n": 3421,
+              "corrected": 50,
+              "harmed": 27,
+              "both_correct": 3052,
+              "both_wrong": 292,
+              "net_correct": 23,
+              "delta_pp": 0.6723180356620871,
+              "correct_before": 3079,
+              "correct_after": 3102
+            },
+            "nonzero": {
+              "n": 1499,
+              "corrected": 50,
+              "harmed": 27,
+              "both_correct": 1274,
+              "both_wrong": 148,
+              "net_correct": 23,
+              "delta_pp": 1.534356237491661,
+              "correct_before": 1301,
+              "correct_after": 1324
+            },
+            "gt_tolerance": {
+              "n": 1499,
+              "corrected": 50,
+              "harmed": 27,
+              "both_correct": 1274,
+              "both_wrong": 148,
+              "net_correct": 23,
+              "delta_pp": 1.534356237491661,
+              "correct_before": 1301,
+              "correct_after": 1324
+            },
+            "ge1": {
+              "n": 331,
+              "corrected": 29,
+              "harmed": 8,
+              "both_correct": 263,
+              "both_wrong": 31,
+              "net_correct": 21,
+              "delta_pp": 6.3444108761329305,
+              "correct_before": 271,
+              "correct_after": 292
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 6842,
+              "nonzero": 1499,
+              "gt_tolerance": 1499,
+              "ge1": 331,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 2.701632261276245
+          },
+          "centroid": {
+            "all": {
+              "n": 3421,
+              "corrected": 50,
+              "harmed": 27,
+              "both_correct": 3052,
+              "both_wrong": 292,
+              "net_correct": 23,
+              "delta_pp": 0.6723180356620871,
+              "correct_before": 3079,
+              "correct_after": 3102
+            },
+            "nonzero": {
+              "n": 1499,
+              "corrected": 50,
+              "harmed": 27,
+              "both_correct": 1274,
+              "both_wrong": 148,
+              "net_correct": 23,
+              "delta_pp": 1.534356237491661,
+              "correct_before": 1301,
+              "correct_after": 1324
+            },
+            "gt_tolerance": {
+              "n": 1499,
+              "corrected": 50,
+              "harmed": 27,
+              "both_correct": 1274,
+              "both_wrong": 148,
+              "net_correct": 23,
+              "delta_pp": 1.534356237491661,
+              "correct_before": 1301,
+              "correct_after": 1324
+            },
+            "ge1": {
+              "n": 331,
+              "corrected": 29,
+              "harmed": 8,
+              "both_correct": 263,
+              "both_wrong": 31,
+              "net_correct": 21,
+              "delta_pp": 6.3444108761329305,
+              "correct_before": 271,
+              "correct_after": 292
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 6842,
+              "nonzero": 1499,
+              "gt_tolerance": 1499,
+              "ge1": 331,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 2.7167424842821997
+          },
+          "actual_vs_commanded_ge1": {
+            "both_ge1": 331,
+            "actual_only": 0,
+            "commanded_only": 0,
+            "neither_ge1": 3090,
+            "actual_within_tolerance_of_cutoff": 0,
+            "maximum_vector_disagreement_px": 0.17475437927017698
+          }
+        },
+        "53": {
+          "artifacts": {
+            "fixed": {
+              "epoch": 152,
+              "optimizer_steps": 67320,
+              "best_sha256": "55d54e5f066bf4b33448a90a914c75790e1b7f3c51e42472e18ed4b768e54e03",
+              "test_sha256": "e89d92b13558f72e6a51a9689b5526d11e1b42f3f4cb13ec94a20a56469590e3"
+            },
+            "offset": {
+              "epoch": 149,
+              "optimizer_steps": 67320,
+              "best_sha256": "0eccb5634dc041ee7612f889ee46009e98a19ab2755efd02f3e9a7abdee443db",
+              "test_sha256": "d2b6de1a68f53065a2ed6b2856909365c07a653c516717a58502013e413e7685"
+            }
+          },
+          "budget": {
+            "total_test_images": 3421,
+            "total_beams": 6842,
+            "exact_equal_placement_beams": 6842,
+            "nonzero_command_beams": 0,
+            "unique_images_encoded": 0,
+            "original_image_encode_presentations": 0,
+            "unit_gate_face_renders": 0,
+            "classification_forwards": 0,
+            "optimizer_steps": 0
+          },
+          "commanded": {
+            "all": {
+              "n": 3421,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 3109,
+              "both_wrong": 312,
+              "net_correct": 0,
+              "delta_pp": 0.0,
+              "correct_before": 3109,
+              "correct_after": 3109
+            },
+            "nonzero": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "gt_tolerance": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge1": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 6842,
+              "nonzero": 0,
+              "gt_tolerance": 0,
+              "ge1": 0,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 0.0
+          },
+          "centroid": {
+            "all": {
+              "n": 3421,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 3109,
+              "both_wrong": 312,
+              "net_correct": 0,
+              "delta_pp": 0.0,
+              "correct_before": 3109,
+              "correct_after": 3109
+            },
+            "nonzero": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "gt_tolerance": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge1": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge8": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "ge16": {
+              "n": 0,
+              "corrected": 0,
+              "harmed": 0,
+              "both_correct": 0,
+              "both_wrong": 0,
+              "net_correct": 0,
+              "delta_pp": null,
+              "correct_before": 0,
+              "correct_after": 0
+            },
+            "beam_counts": {
+              "all": 6842,
+              "nonzero": 0,
+              "gt_tolerance": 0,
+              "ge1": 0,
+              "ge8": 0,
+              "ge16": 0
+            },
+            "maximum_image_distance_px": 0.0
+          },
+          "actual_vs_commanded_ge1": {
+            "both_ge1": 0,
+            "actual_only": 0,
+            "commanded_only": 0,
+            "neither_ge1": 3421,
+            "actual_within_tolerance_of_cutoff": 0,
+            "maximum_vector_disagreement_px": 0.0
+          }
+        }
+      }
+    }
+  },
+  "csv_rows": 8346,
+  "csv_sha256": "07b82d053cb49c962cc883488d6d0474d7c28898c067c0d240ebe3248530d254"
+}

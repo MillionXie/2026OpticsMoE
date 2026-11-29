@@ -1,0 +1,9 @@
+{
+  "remote_local_archive_sha256": "ce6cd6821764bf0057dce7044db01945064529ff7d7d490223d5d80b38b336e2",
+  "files_sha256": {
+    "summary.json": "310a4665ad3071564bbbaf276ce417d2da96a2683679017075e05966feade9a7",
+    "manifest.json": "3cdb4a31af3e6afc630120ac535848c0e833ac7f284c0d57e512e08ff0eb538b",
+    "population_test.csv": "07b82d053cb49c962cc883488d6d0474d7c28898c067c0d240ebe3248530d254"
+  },
+  "execution_device": "lab CPU"
+}

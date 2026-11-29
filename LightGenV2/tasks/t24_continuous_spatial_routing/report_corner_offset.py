@@ -900,6 +900,12 @@ def results_page(report):
             name = d['entrance_field_figure']
             parts.append('<h3>偏移前后的入口光强</h3><p>两幅光强图使用同一色标。差图单列色标，红色表示局部光强增加，蓝色表示减少。图中每束的位移来自第一相位面入口光强的质心。</p>')
             parts.append(f'<a href="explorer/{name}"><img src="explorer/{name}" alt="原图、固定与偏移入口光强、光强差值和两束质心位移"></a>')
+        if 'centroid_ge1' in d:
+            rows = [[seed, v['n'], v['corrected'], v['harmed'], v['net_correct']]
+                    for seed, v in d['centroid_ge1'].items()]
+            parts.extend(['<h3>完整 TEST 上的实际质心位移</h3><p>逐图比较两束光各自在第一相位面入口的强度质心。下表纳入至少一束质心位移达到 1 像素的图像。</p>',
+                          table(['种子', '图像数', '纠错', '新增错误', '净多判对'], rows),
+                          '<p><a href="entrance_population/population_test.csv">下载全部测试 ID、两束质心位移、路由坐标及预测</a></p>'])
     parts.append(
         '<p>同权重开关比较给出该次推理改变落点的实际结果。独立四角和偏移模型的权重分别受各自完整训练过程影响。'
         '两个种子内评估的图像相同，计数按种子分别列出。TEST 曾用于先前 T17 开发；Blood 原划分有 5 个 TRAIN/TEST、'
@@ -959,6 +965,18 @@ def main():
             name = f'entrance_fields_{ds}.svg'
             require(fig['file'] == name and sha(args.out / 'explorer' / name) == fig['sha256'], 'Entrance field figure differs')
             report['datasets'][ds]['entrance_field_figure'] = name
+        pop_dir = args.out / 'entrance_population'
+        if (pop_dir / 'summary.json').is_file():
+            pop = read_json(pop_dir / 'summary.json')
+            require(pop['source_commit'] == report['source_commit'] and pop['common_epoch'] == epoch and
+                    sha(pop_dir / 'population_test.csv') == pop['csv_sha256'], 'Full entrance-field audit differs')
+            for ds, d in report['datasets'].items():
+                groups = pop['datasets'][ds]['seeds']
+                for rec in d['runs']:
+                    identity = groups[str(rec['seed'])]['artifacts'][rec['mode']]
+                    require(identity['best_sha256'] == rec['artifact_sha256']['best_checkpoint.pt'] and
+                            identity['test_sha256'] == rec['artifact_sha256']['predictions_test.npz'], 'Full entrance audit uses a different checkpoint or sample archive')
+                d['centroid_ge1'] = {seed: v['centroid']['ge1'] for seed, v in groups.items()}
     (args.out / 'results.html').write_bytes((results_page(report) + '\n').encode())
     report['non_git_explorer_files'] = {
         v.name: sha(v) for v in sorted((args.out / 'explorer').iterdir()) if v.is_file()
