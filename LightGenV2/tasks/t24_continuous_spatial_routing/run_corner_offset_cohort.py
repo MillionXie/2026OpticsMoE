@@ -52,6 +52,7 @@ def finished(out, stage, epoch):
 def dispatch(stage, root, profile, epoch=0):
     waiting = [j for j in jobs_for(profile) if not finished(root/key(j), stage, epoch)]
     active, retries, errors = {}, {}, []
+    serial_gpus = set()
     while waiting or active:
         for name,(proc, gpu, log, job) in list(active.items()):
             code = proc.poll()
@@ -63,8 +64,9 @@ def dispatch(stage, root, profile, epoch=0):
             tail = log.read_text(encoding='utf8',errors='replace')[-5500:]
             if 'out of memory' in tail.lower() and job not in retries:
                 retries[job] = True
+                serial_gpus.add(gpu)
                 waiting.append(job)
-                print(f'{name} OOM; awaiting additional free memory to retry same budget.', flush=True)
+                print(f'{name} OOM; retry as sole task worker on {gpu}, same batch and budget.', flush=True)
             else:
                 errors.append(f'{name} exit={code} {tail[-2000:]}')
         if errors and not active:
@@ -75,9 +77,16 @@ def dispatch(stage, root, profile, epoch=0):
                 ds,seed,mode = job
                 name = key(job)
                 gpu = profile['gpu_uuids'][str(seed)]
-                permitted = 1 if stage == 'admission' else 2
-                if sum(v[1] == gpu for v in active.values()) >= permitted or free[gpu] < (5000 if job in retries else 2150):
+                peers = [(n,v[0].pid) for n,v in active.items() if v[1] == gpu]
+                permitted = 1 if stage != 'train' or gpu in serial_gpus else 2
+                if len(peers) >= permitted or free[gpu] < (3000 if peers else 2150):
                     continue
+                if peers:
+                    # An initializing worker has not yet allocated its peak FFT/Adam workspace.
+                    path = root / peers[0][0] / 'status.json'
+                    sibling = read(path) if path.exists() else {}
+                    if sibling.get('pid') != peers[0][1] or sibling.get('state') != 'training':
+                        continue
                 command = [sys.executable, '-m', __package__+'.train_corner_offset',
                            '--dataset', ds, '--seed', str(seed), '--mode', mode, '--out', str(root/name), '--device','cuda']
                 command += ['--to-epoch',str(epoch)] if stage == 'train' else ['--'+stage]
@@ -100,7 +109,8 @@ def run(source):
     smoke = TASK/'runs'/'smoke'/PROFILE.stem
     for p in sim,smoke:
         p.mkdir(parents=True,exist_ok=True)
-    fields = dict(source_commit=source, pid=os.getpid())
+    fields = dict(source_commit=source, scheduler_commit=os.environ.get('T24_OFFSET_SCHEDULER_COMMIT',source),
+                  pid=os.getpid())
     with (sim/'.cohort.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         try:
