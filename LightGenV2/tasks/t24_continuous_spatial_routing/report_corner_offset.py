@@ -896,6 +896,10 @@ def results_page(report):
             )
             for name in pictures['figures']:
                 parts.append(f'<img src="explorer/{name}" alt="真实 TEST 图像与两束输入的位移">')
+        if 'entrance_field_figure' in d:
+            name = d['entrance_field_figure']
+            parts.append('<h3>偏移前后的入口光强</h3><p>两幅光强图使用同一色标。差图单列色标，红色表示局部光强增加，蓝色表示减少。图中每束的位移来自第一相位面入口光强的质心。</p>')
+            parts.append(f'<a href="explorer/{name}"><img src="explorer/{name}" alt="原图、固定与偏移入口光强、光强差值和两束质心位移"></a>')
     parts.append(
         '<p>同权重开关比较给出该次推理改变落点的实际结果。独立四角和偏移模型的权重分别受各自完整训练过程影响。'
         '两个种子内评估的图像相同，计数按种子分别列出。TEST 曾用于先前 T17 开发；Blood 原划分有 5 个 TRAIN/TEST、'
@@ -908,6 +912,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runs', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--with-fields', action='store_true', help='Include the verified same-checkpoint entrance-field audit and figures')
     parser.add_argument(
         '--images',
         type=Path,
@@ -945,6 +950,15 @@ def main():
                 'Recomputed actual endpoint VAL plateau disagrees with cohort controller',
             )
     write_json(args.out / 'example_selection.json', chosen)
+    if args.with_fields:
+        fields = read_json(args.out / 'entrance_fields.json')
+        require(fields['source_commit'] == report['source_commit'] and
+                fields['selection_sha256'] == sha(args.out / 'example_selection.json'), 'Entrance field examples or source differ')
+        for ds in DATASETS:
+            fig = fields['figures'][ds]
+            name = f'entrance_fields_{ds}.svg'
+            require(fig['file'] == name and sha(args.out / 'explorer' / name) == fig['sha256'], 'Entrance field figure differs')
+            report['datasets'][ds]['entrance_field_figure'] = name
     (args.out / 'results.html').write_bytes((results_page(report) + '\n').encode())
     report['non_git_explorer_files'] = {
         v.name: sha(v) for v in sorted((args.out / 'explorer').iterdir()) if v.is_file()

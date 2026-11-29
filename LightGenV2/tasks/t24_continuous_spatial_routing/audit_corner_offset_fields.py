@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 from pathlib import Path
+from textwrap import wrap
 
 import numpy as np
 import torch
@@ -27,7 +28,7 @@ def intensity_centroids(intensity):
 
 
 @torch.inference_mode()
-def measure_field(renderer, amplitude, positions, corners, power):
+def measure_field(renderer, amplitude, positions, corners, power, *, return_pair=False):
     """Counterfactual unit-power beams and the actual coherent two-beam superposition."""
     # Match SpatialRoutingLG.forward before calling its unmodified multiplex.
     a = amplitude / amplitude.flatten(1).norm(dim=1)[:, None, None].clamp_min(1e-12)
@@ -59,12 +60,94 @@ def measure_field(renderer, amplitude, positions, corners, power):
             centroid_minus_commanded_yx_px=(delta[r] - commanded[r]).tolist(),
             intensity_total_variation=float(tv[r]),
         ))
-    return dict(beams=beams, coherent_pair=dict(
+    measured = dict(beams=beams, coherent_pair=dict(
         centroid_zero_yx_px=centroids[0, 2].tolist(),
         centroid_on_yx_px=centroids[1, 2].tolist(),
         centroid_delta_yx_px=delta[2].tolist(),
         intensity_total_variation=float(tv[2]),
     ))
+    return (measured, maps[:, 2].contiguous().numpy()) if return_pair else measured
+
+
+def figure_examples(selected):
+    """Choose up to two existing outcome-stratified examples per seed, without new screening."""
+    keep = []
+    for seed in SEEDS:
+        existing = [e for e in selected if e['seed'] == seed]
+        preferred = [e for e in existing if e['outcome'] in ('corrected', 'harmed')]
+        keep.extend(preferred or existing[:1])
+    return {(e['seed'], e['id']) for e in keep}
+
+
+def entrance_figure(dataset, plots, directory):
+    """Display the same coherent pair used for numerical comparison; OFF/ON share a linear scale."""
+    from matplotlib import pyplot as plt
+    directory.mkdir(parents=True, exist_ok=True)
+    outfile = directory / f'entrance_fields_{dataset}.svg'
+    title = {'kather': 'Kather2016', 'blood': 'BloodMNIST128'}[dataset]
+    plots = sorted(plots, key=lambda p: (p[0]['seed'], p[0]['outcome']))
+    shown = [(r['seed'], r['id']) for r, _, _ in plots]
+    missing = [s for s in SEEDS if not any(seed == s for seed, _ in shown)]
+    with plt.rc_context({'svg.hashsalt': 't24-corner-entrance', 'svg.fonttype': 'none', 'font.size': 9}):
+        if not plots:
+            fig, ax = plt.subplots(figsize=(8, 2.4), constrained_layout=True)
+            ax.axis('off')
+            ax.text(.5, .5, 'No selected TEST image had a commanded displacement of at least 1 pixel.',
+                    ha='center', va='center', transform=ax.transAxes)
+        else:
+            fig = plt.figure(figsize=(14, 4.1 * len(plots) + 1.4), constrained_layout=True)
+            grid = fig.add_gridspec(len(plots), 6, width_ratios=[1.25, 1, 1, .045, 1, .045])
+            for i, (r, raw_pixels, pair) in enumerate(plots):
+                before, after = pair
+                az, ao, cb, ad, cd = [fig.add_subplot(grid[i, j]) for j in (1, 2, 3, 4, 5)]
+                raw = fig.add_subplot(grid[i, 0])
+                raw.imshow(raw_pixels, interpolation='nearest')
+                raw.set_xticks([])
+                raw.set_yticks([])
+                raw.set_title(f"Seed {r['seed']} · {r['outcome'].replace('_', ' ')}")
+                identifier = '\n'.join(wrap(r['id'], width=40, break_on_hyphens=False))
+                raw.set_xlabel(f"{identifier}\nTrue: {r['class_name']}"
+                               f"\nOFF: {r['predicted_class_zero']}  |  ON: {r['predicted_class_on']}")
+                peak = float(max(before.max(), after.max()))
+                require(np.isfinite(peak) and peak > 0, 'Missing coherent intensity')
+                for ax, intensity, state in ((az, before, 'OFF'), (ao, after, 'ON')):
+                    im = ax.imshow(intensity, origin='upper', interpolation='none',
+                                   cmap='magma', vmin=0, vmax=peak)
+                    ax.set_title(f'{state} · entrance intensity')
+                fig.colorbar(im, cax=cb, ticks=[0, peak/2, peak], format='%.1e')
+                # Labels use the separately rendered one-beam centroids, whose
+                # signed motions can be masked by a small joint-centroid shift.
+                text = []
+                for beam in r['beams']:
+                    dy, dx = beam['centroid_delta_yx_px']
+                    text.append(f"slot {beam['corner_slot_1based']}: ({dy:+.3g}, {dx:+.3g})")
+                ao.set_xlabel('Single-copy centroid shifts (dy, dx), px\n' + '\n'.join(text))
+                diff = after - before
+                limit = float(np.abs(diff).max())
+                if limit > 0:
+                    dm = ad.imshow(diff, origin='upper', interpolation='none', cmap='RdBu_r',
+                                   vmin=-limit, vmax=limit)
+                    fig.colorbar(dm, cax=cd, ticks=[-limit, 0, limit], format='%.1e')
+                else:
+                    ad.imshow(np.ones_like(diff), origin='upper', cmap='gray', vmin=0, vmax=1)
+                    ad.text(.5, .5, 'Identical intensities', ha='center', va='center', transform=ad.transAxes)
+                    cd.set_axis_off()
+                ad.set_title('ON − OFF · intensity difference')
+                ad.set_xlabel(f"Fraction of power redistributed: {r['coherent_pair']['intensity_total_variation']:.3g}")
+                for ax in (az, ao, ad):
+                    ax.set_xticks([0, 254, 477])
+                    ax.set_yticks([0, 254, 477])
+                az.set_xlabel('x (px, rightward)')
+                az.set_ylabel('y (px, downward)')
+            footer = ('Intensity units: fraction of total entrance power per pixel. Each row uses one linear scale '
+                      'for ON and OFF. Differences have a separate symmetric scale; red = gain, blue = loss.')
+            if missing:
+                footer += '\nNo moved TEST example selected for seed ' + ', '.join(map(str, missing)) + '.'
+            fig.supxlabel(footer, fontsize=10)
+        fig.suptitle(f'{title} · simulated two-copy entrance intensity before the first phase plane', fontsize=15)
+        fig.savefig(outfile, format='svg', dpi=140, metadata={'Date': None})
+        plt.close(fig)
+    return dict(file=outfile.name, sha256=sha(outfile), seed_id_pairs=shown, seeds_without_moved_example=missing)
 
 
 def checked_images(images_dir, dataset, info, selected):
@@ -110,7 +193,7 @@ def check_example(e, archive, max_distance):
     return on, zero
 
 
-def run_audit(report_dir, runs_dir, images_dir):
+def run_audit(report_dir, runs_dir, images_dir, figures_dir=None):
     selected_file = report_dir / 'example_selection.json'
     selected, results = read_json(selected_file), read_json(report_dir / 'results.json')
     raw = read_json(images_dir / 'manifest.json')
@@ -134,6 +217,8 @@ def run_audit(report_dir, runs_dir, images_dir):
     for ds, examples in selected.items():
         rows = results['datasets'][ds]['runs']
         images = checked_images(images_dir, ds, raw['datasets'][ds], examples)
+        draw = figure_examples(examples) if figures_dir is not None else set()
+        plots = []
         for seed in SEEDS:
             group = [v for v in rows if v['mode'] == 'offset' and v['seed'] == seed]
             require(len(group) == 1, 'Missing offset-run identity')
@@ -154,14 +239,25 @@ def run_audit(report_dir, runs_dir, images_dir):
                 pixels, digest = images[i, e['id'], label]
                 positions, corners, power = (torch.from_numpy(archive[k][i]).float()
                                              for k in ('positions', 'zero_positions', 'power'))
-                measured = measure_field(renderer, models.encode(torch.from_numpy(pixels[None])), positions, corners, power)
+                want_maps = (seed, e['id']) in draw
+                measured = measure_field(renderer, models.encode(torch.from_numpy(pixels[None])), positions,
+                                         corners, power, return_pair=want_maps)
+                if want_maps:
+                    measured, pair = measured
                 for beam, slot in zip(measured['beams'], archive['slots'][i]):
                     beam['corner_slot_1based'] = int(slot) + 1
-                report['examples'].append(dict(dataset=ds, **e, class_name=rec['data']['classes'][label],
+                classes = rec['data']['classes']
+                row = dict(dataset=ds, **e, class_name=classes[label],
                     pixel_sha256=digest, checkpoint_sha256=hashes['best_checkpoint.pt'],
                     predictions_sha256=hashes['predictions_test.npz'],
+                    predicted_class_on=classes[on], predicted_class_zero=classes[zero],
                     prediction_on=on, prediction_zero=zero, p_true_on=float(archive['scores'][i, label]),
-                    p_true_zero=float(archive['zero_scores'][i, label]), **measured))
+                    p_true_zero=float(archive['zero_scores'][i, label]), **measured)
+                report['examples'].append(row)
+                if want_maps:
+                    plots.append((row, pixels, pair))
+        if figures_dir is not None:
+            report.setdefault('figures', {})[ds] = entrance_figure(ds, plots, figures_dir)
     require(len(report['examples']) == sum(map(len, selected.values())), 'Unrecognized seed in example selection')
     return report
 
@@ -170,6 +266,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('report', 'runs', 'images', 'out'):
         parser.add_argument('--' + arg, type=Path, required=True)
+    parser.add_argument('--figures', type=Path, help='Directory for one entrance-field SVG per dataset')
     args = parser.parse_args()
     torch.set_num_threads(1)
-    write_json(args.out, run_audit(args.report, args.runs, args.images))
+    write_json(args.out, run_audit(args.report, args.runs, args.images, args.figures))

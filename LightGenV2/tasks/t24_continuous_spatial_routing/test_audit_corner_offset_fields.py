@@ -2,6 +2,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import numpy as np
 import torch
@@ -79,6 +80,33 @@ class TestEntranceFieldAudit(unittest.TestCase):
             with self.subTest(wrong=wrong), self.assertRaises(ValueError):
                 audit.check_example({**row, **wrong}, archived, distance)
 
+    def test_figure_selection_preserves_mistakes_and_handles_empty_groups(self):
+        rows = [dict(seed=37, id=id_, outcome=effect) for id_, effect in
+                [('a', 'both_correct'), ('b', 'harmed'), ('c', 'corrected')]]
+        rows.append(dict(seed=53, id='d', outcome='both_wrong'))
+        self.assertEqual(audit.figure_examples(rows), {(37, 'b'), (37, 'c'), (53, 'd')})
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            no_examples = audit.entrance_figure('blood', [], root)
+            svg = ET.parse(root / no_examples['file']).getroot()
+            self.assertIn('No selected TEST image', ''.join(svg.itertext()))
+            self.assertEqual(no_examples['seeds_without_moved_example'], [37, 53])
+            self.assertFalse(svg.findall('.//{http://www.w3.org/2000/svg}image'))
+
+    def test_identical_pair_draws_explicit_no_difference(self):
+        fields, pair = audit.measure_field(self.renderer, self.a, self.anchors, self.anchors,
+                                           self.gates, return_pair=True)
+        for b, slot in zip(fields['beams'], [2, 3]):
+            b['corner_slot_1based'] = slot
+        fields.update(seed=37, id='synthetic-no-difference-unit-test', outcome='both_correct',
+                      class_name='a', predicted_class_zero='a', predicted_class_on='a')
+        with tempfile.TemporaryDirectory() as folder:
+            row = (fields, np.zeros((5, 5, 3), dtype=np.uint8), pair)
+            info = audit.entrance_figure('kather', [row], Path(folder))
+            svg = ET.parse(Path(folder, info['file'])).getroot()
+            self.assertIn('Identical intensities', ''.join(svg.itertext()))
+            self.assertIn('No moved TEST example selected for seed 53', ''.join(svg.itertext()))
+
     def test_full_pack_and_two_seed_identity_binding(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -120,10 +148,20 @@ class TestEntranceFieldAudit(unittest.TestCase):
             audit.write_json(images / 'manifest.json', image_manifest)
             audit.write_json(report / 'examples_transfer.json', dict(
                 selection_sha256=image_manifest['selection_sha256'], remote_local_manifest_sha256=audit.sha(images / 'manifest.json')))
-            result = audit.run_audit(report, runs, images)
+            result = audit.run_audit(report, runs, images, root / 'figures')
             self.assertEqual({(x['dataset'], x['seed']) for x in result['examples']},
                              {(ds, seed) for ds in audit.DATA_CONFIG for seed in audit.SEEDS})
             self.assertTrue(all(len(x['beams']) == 2 and x['outcome'] == 'corrected' for x in result['examples']))
+            for ds, figure in result['figures'].items():
+                file = root / 'figures' / figure['file']
+                self.assertEqual(figure['sha256'], audit.sha(file))
+                self.assertEqual(figure['seed_id_pairs'], [(37, 'a'), (53, 'a')])
+                svg = ET.parse(file).getroot()
+                labels = ''.join(svg.itertext())
+                self.assertIn('ON − OFF · intensity difference', labels)
+                self.assertIn('Single-copy centroid shifts (dy, dx)', labels)
+                self.assertIn('fraction of total entrance power per pixel', labels)
+                self.assertGreaterEqual(len(svg.findall('.//{http://www.w3.org/2000/svg}image')), 8)
             image_manifest['datasets']['blood']['rows'][0]['pixel_sha256'] = 'incorrect'
             with self.assertRaisesRegex(ValueError, 'pixels differ'):
                 audit.checked_images(images, 'blood', image_manifest['datasets']['blood'], selected['blood'])
