@@ -211,7 +211,7 @@ def summarize_shift(z, fixed, classes, seed):
     return summary, examples, dist, effect
 
 
-def check_run(directory, dataset, seed, mode, epoch, source):
+def check_run(directory, dataset, seed, mode, epoch, source, profile_path=PROFILE):
     manifest = read_json(directory / 'manifest.json')
     names = {
         'config.json',
@@ -235,7 +235,7 @@ def check_run(directory, dataset, seed, mode, epoch, source):
     status = read_json(directory / 'status.json')
     base_file = TASK / 'configs' / ('kather2016.json' if dataset == 'kather' else 'bloodmnist128.json')
     base = read_json(base_file)
-    profile = read_json(PROFILE)
+    profile = read_json(profile_path)
     identity = meta['data']
     require(
         status['state'] == 'complete'
@@ -249,13 +249,14 @@ def check_run(directory, dataset, seed, mode, epoch, source):
         and len(hist) == epoch
         and meta['config'] == cfg
         and not meta['admission']
-        and meta['parameter_count'] == (513432 if mode == 'offset' else 513416)
+        and mode in profile['modes']
+        and meta['parameter_count'] == (513416 if mode == 'fixed' else 513432)
         and meta['gpu_uuid'] == cfg['assigned_gpu_uuid'] == profile['gpu_uuids'][str(seed)]
         and all(result.get(k) == v for k, v in lock.items())
         and meta['config_file_sha256'] == manifest['config.json'],
         f'{directory.name}: selection identity or budget mismatch',
     )
-    for path, field in [(base_file, 'data_config_sha256'), (PROFILE, 'protocol_sha256')]:
+    for path, field in [(base_file, 'data_config_sha256'), (profile_path, 'protocol_sha256')]:
         raw = path.read_bytes()
         require(
             cfg[field]
@@ -291,7 +292,7 @@ def check_run(directory, dataset, seed, mode, epoch, source):
     require(
         cfg['offset_lr'] == profile['offset_lr']
         and cfg['offset_limit_px'] == profile['max_offset_px']
-        and meta['optimizer']['offset_lr'] == (cfg['offset_lr'] if mode == 'offset' else None),
+        and meta['optimizer']['offset_lr'] == (None if mode == 'fixed' else cfg['offset_lr']),
         f'{directory.name}: position calibration optimizer differs from the published protocol',
     )
     ntrain = identity['counts']['train']
@@ -345,7 +346,7 @@ def check_run(directory, dataset, seed, mode, epoch, source):
             locked=epochs[best],
             final=epochs[-1],
             optimizer_steps=sum(row['train_steps'] for row in hist),
-            plateau=assess_run(hist, dict(profile, max_epochs=epoch)),
+            plateau=assess_run(hist, dict(read_json(PROFILE), max_epochs=epoch)),
         ),
         result,
     )
