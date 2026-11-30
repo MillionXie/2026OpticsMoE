@@ -1,0 +1,54 @@
+{
+  "datasets": ["kather", "blood"],
+  "seeds": [37, 53],
+  "arms": ["diffraction", "fourier_shared", "fourier_diverse", "fourier_diverse_swap"],
+  "epochs": 100,
+  "offset_calibration_epochs": 12,
+  "offset_calibration_arms": ["diffraction", "fourier_diverse"],
+  "offset_calibration": {
+    "max_inward_px_per_axis": 6,
+    "lr": 0.003,
+    "selection": "Fixed-backbone TRAIN-only 16-parameter Adam fit. Full natural VAL correct count then CE, parent E0 eligible."
+  },
+  "gpu_uuids": {
+    "37": "GPU-e8837b85-d55b-8e81-aaa5-ec1ac326932d",
+    "53": "GPU-3f60d773-4dd8-d706-ef48-a4dfc5af6c55"
+  },
+  "base_configs": {
+    "kather": "t24_continuous_spatial_routing/configs/kather2016.json",
+    "blood": "t24_continuous_spatial_routing/configs/bloodmnist128.json"
+  },
+  "fourier_slots": {
+    "diffraction": [],
+    "fourier_shared": [0, 1],
+    "fourier_diverse": [0, 1],
+    "fourier_diverse_swap": [1, 0]
+  },
+  "expert_types": {
+    "diffraction": ["diffraction", "diffraction", "diffraction", "diffraction"],
+    "fourier_shared": ["fourier_shared", "fourier_shared", "diffraction", "diffraction"],
+    "fourier_diverse": ["fourier_low", "fourier_band", "diffraction", "diffraction"],
+    "fourier_diverse_swap": ["fourier_band", "fourier_low", "diffraction", "diffraction"]
+  },
+  "training": {
+    "batch": 32,
+    "phase_lr": 0.003,
+    "head_lr": 0.001,
+    "label_smoothing": 0.02,
+    "clip_grad_norm": 5.0,
+    "exploration_epochs": 10,
+    "exploration_every_n_images": 4
+  },
+  "filters": {
+    "grid": "224x224 orthonormal periodic DFT per selected input patch; scalar coherent ideal 4f",
+    "low_cutoff_cycles_per_px": 0.075,
+    "band_high_cycles_per_px": 0.225,
+    "soft_transition_cycles_per_px": 0.015,
+    "shared": "sqrt((H_low**2 + H_band**2)/2) at each spatial frequency",
+    "phase": "Each 4f branch uses the same number of trainable pixels as a diffraction branch, in the Fourier plane. Frequency support and operator cost can differ.",
+    "power": "Passive amplitudes, original total incident power, no post-filter renormalization."
+  },
+  "selection": "Highest full natural VAL correct count, then lowest CE, then earliest exact tie. TEST is diagnostic only after lock.",
+  "diagnostics": "Full original VAL forced two-port pairs with 50/50 gates and paired permutation of sample routes with their gates. Original TEST at fixed corners and forced each-axis inward shifts 3 and 8 pixels after selection. Frozen-backbone 16-parameter continuous offset calibration is separately VAL-selected on both prespecified arms.",
+  "initialization": "Start all four models per dataset/seed from identical fresh parameters and batch permutations. In the first ten epochs approximately one in four shuffled rows use a label-blind cyclic six-pair schedule with equal gate power. Subsequently all TRAIN, and all main VAL and TEST, use the natural optical Top-2."
+}
