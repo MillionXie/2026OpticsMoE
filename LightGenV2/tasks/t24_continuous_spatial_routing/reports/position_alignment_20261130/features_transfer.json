@@ -1,0 +1,45 @@
+{
+  "features": [
+    "kather_s37_features",
+    "kather_s53_features",
+    "blood_s37_features",
+    "blood_s53_features"
+  ],
+  "remote_local_archive_sha256": "6e0caebd303e657603b1f3a66725b8ee8e14a0c69df132382b360ceb755ccb86",
+  "files_sha256": {
+    "kather_s37_features/manifest.json": "d47380fa2cfa862111fd165fe5a1f2900cc88b1cba8ac79dc3ede28b30cbd488",
+    "kather_s37_features/metadata.json": "9a13a1ae0a9800213dff6f8a11bfe817a6af1b9d89e660c39e21054cb3a1589f",
+    "kather_s37_features/features_train.npz": "86cae8bf5b6ac90d50dc9fcb7e03adc97f0dbdcb7c58d5c798d912aa948fc15e",
+    "kather_s37_features/features_test.npz": "1f29583ed9e8abe9a546bb99b54bbc2bef8c90cc0a9b0016dbe3b124ad1584eb",
+    "kather_s37_features/features_val.npz": "541cb89d0ab87690e9599423530a64830e850128db90d4fb8b93cdde4246c0f6",
+    "kather_s53_features/manifest.json": "eedd91b436803f3611b2026c20caa048de1f2ddfdb4f7a8f318cf6577cb1096b",
+    "kather_s53_features/metadata.json": "9b04213212e00fac07abaed157dad24340fb7cbac845a48e18393f1f5433ddbe",
+    "kather_s53_features/features_train.npz": "87878b592393ca561f7e4deeb91f3b00aee17d698d34c2ee319d66a3f0b45f9b",
+    "kather_s53_features/features_test.npz": "f7cfb83ab1ab12337f7fe51db016d22d2ef8df860a0d32865c5c70431ede8eaa",
+    "kather_s53_features/features_val.npz": "709f78d513a98da6e5b04709163cf111d4139d4b796da40f1c87bb78de4f75b4",
+    "blood_s37_features/manifest.json": "f59ed99f157822fefce1cafae00a4af18236e665ec0bf9a08ddc865a2d1791f6",
+    "blood_s37_features/metadata.json": "612428b6d74a7ae33f0d5976dcdbe05a66a52cbfc99a9091b47c028042a91594",
+    "blood_s37_features/features_train.npz": "d6ff963597a2be9138f773b370fa448dabacbc094b061a3bf6bc9d74a4ceaafe",
+    "blood_s37_features/features_test.npz": "3d62e29433012998154770a5563cfbc895212c35b97a82a27fd85ad064f0d1e8",
+    "blood_s37_features/features_val.npz": "de493fd628b5528eb061a7f763e72dee230946730146c8dd96e3ebdfe6559e2f",
+    "blood_s53_features/manifest.json": "863bcbbe4c817be0d4fb1219cc0bdc5d22e94eddf9a7f2fbc9d5b4732be55a47",
+    "blood_s53_features/metadata.json": "4a6558d5c36491c329e4b562148107b00e3744937fcfcd2ca7bcec62881247cf",
+    "blood_s53_features/features_train.npz": "af98f4e548181042b0adf4f88f15e31d38a4a6188ffc1408120754e2ab637dc5",
+    "blood_s53_features/features_test.npz": "fc66041b18930f025a56b607624f69ed64b96abbcce7690121c5eeb7b72006a6",
+    "blood_s53_features/features_val.npz": "7b956ef14e458faca47733195121089b799557313fb070e8b3fd562afe0123cb",
+    "features_exit.json": "57bdf9d851050c269dc56c067e9549ad374a6cef0560c31ea06f3ef4528dc0fc"
+  },
+  "exit": {
+    "pids": [
+      1552351,
+      1552352,
+      1552814,
+      1552815
+    ],
+    "resource_exit": {
+      "gpu": [],
+      "live": []
+    },
+    "source": "da6313665bba804b15cd9773a06ef0450a975d38"
+  }
+}

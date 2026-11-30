@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给固定 CCD 特征加落点信息</title><style>
+body{margin:0;color:#172534;background:#f3f6f8;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:36px auto;padding:0 24px 40px}
+h1{font-size:29px;margin-bottom:4px;line-height:1.2}
+h2{font-size:21px;margin-top:28px}
+p{max-width:900px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:white;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid #dbe3e8;text-align:right;white-space:nowrap}
+th{background:#e3edf1}th:first-child,td:first-child{text-align:left}
+caption{text-align:left;margin-bottom:8px;color:#405366;font-size:14px}
+a{color:#174e7e}
+</style><main>
+<h1>给固定 CCD 特征加落点信息</h1>
+<p>光学部分使用同一批已锁权重，CCD 图像、Top-2 选择和光功率逐例保持一致。下面只重新拟合电子分类读出。标准化、PCA 和岭回归只在 TRAIN 拟合，VAL 选择正则系数。表中的准确率来自既有开发 TEST。</p>
+<h2>坐标能否改善同一份 CCD 的分类？</h2>
+<p>两列同参数对照都保留全部 784 个 CCD 特征，并增设 3 个条件量和 192 个交互项。一组的条件量来自 CCD 内容本身，另一组来自 Top-2 槽位和像素位移。直接加坐标的一列只加 3 个条件量。原光学权重一列保留原有分类读出。</p>
+<div class="scroll"><table><caption>正确数和准确率</caption><thead><tr><th scope="col">数据集 · 种子</th><th scope="col">原权重</th><th scope="col">CCD 线性</th><th scope="col">CCD 加坐标</th><th scope="col">内容条件</th><th scope="col">坐标条件</th><th scope="col">坐标减内容（百分点）</th></tr></thead><tbody><tr><td>Kather2016 · 37</td><td>72.34% (544/752)</td><td>64.49% (485/752)</td><td>64.49% (485/752)</td><td>67.69% (509/752)</td><td>64.76% (487/752)</td><td>-2.93</td></tr><tr><td>Kather2016 · 53</td><td>77.39% (582/752)</td><td>66.49% (500/752)</td><td>66.22% (498/752)</td><td>70.35% (529/752)</td><td>66.76% (502/752)</td><td>-3.59</td></tr><tr><td>BloodMNIST128 · 37</td><td>90.68% (3,102/3,421)</td><td>89.71% (3,069/3,421)</td><td>89.71% (3,069/3,421)</td><td>90.85% (3,108/3,421)</td><td>89.65% (3,067/3,421)</td><td>-1.20</td></tr><tr><td>BloodMNIST128 · 53</td><td>90.09% (3,082/3,421)</td><td>89.56% (3,064/3,421)</td><td>89.56% (3,064/3,421)</td><td>90.03% (3,080/3,421)</td><td>89.10% (3,048/3,421)</td><td>-0.94</td></tr></tbody></table></div>
+<h2>位置本身包含多少类别线索？</h2>
+<p>这里的分类器只接收路由信息。位移来自图像，坐标可携带类别线索。同组选中的两个槽位保持相同，仅更换图与位移的配对，即可检查细粒度位移是否有额外信息。</p>
+<div class="scroll"><table><caption>仅路由信息的分类</caption><thead><tr><th scope="col">数据集 · 种子</th><th scope="col">仅槽位</th><th scope="col">槽位加位移</th><th scope="col">跨所有样本换码</th><th scope="col">同有序 Top-2 内换码</th></tr></thead><tbody><tr><td>Kather2016 · 37</td><td>13.96% (105/752)</td><td>24.60% (185/752)</td><td>12.63% (95/752)</td><td>12.63% (95/752)</td></tr><tr><td>Kather2016 · 53</td><td>24.73% (186/752)</td><td>31.78% (239/752)</td><td>12.10% (91/752)</td><td>24.07% (181/752)</td></tr><tr><td>BloodMNIST128 · 37</td><td>23.56% (806/3,421)</td><td>48.67% (1,665/3,421)</td><td>17.92% (613/3,421)</td><td>22.13% (757/3,421)</td></tr><tr><td>BloodMNIST128 · 53</td><td>26.40% (903/3,421)</td><td>39.08% (1,337/3,421)</td><td>16.19% (554/3,421)</td><td>24.67% (844/3,421)</td></tr></tbody></table></div>
+<h2>分类时给错位置码会怎样？</h2>
+<p>同一电子读出和 CCD 特征保持固定，只交换提供给读出的坐标信息。各列括号内为相对正常位置码的正确数变化。光学传播没有发生改变。</p>
+<div class="scroll"><table><caption>位置条件读出干预</caption><thead><tr><th scope="col">数据集 · 种子</th><th scope="col">正常坐标</th><th scope="col">跨所有样本换码</th><th scope="col">同有序 Top-2 内换码</th></tr></thead><tbody><tr><td>Kather2016 · 37</td><td>64.76% (487/752)</td><td>62.63% (471/752) (-16 张)</td><td>62.77% (472/752) (-15 张)</td></tr><tr><td>Kather2016 · 53</td><td>66.76% (502/752)</td><td>55.72% (419/752) (-83 张)</td><td>66.49% (500/752) (-2 张)</td></tr><tr><td>BloodMNIST128 · 37</td><td>89.65% (3,067/3,421)</td><td>82.72% (2,830/3,421) (-237 张)</td><td>86.61% (2,963/3,421) (-104 张)</td></tr><tr><td>BloodMNIST128 · 53</td><td>89.10% (3,048/3,421)</td><td>76.00% (2,600/3,421) (-448 张)</td><td>87.20% (2,983/3,421) (-65 张)</td></tr></tbody></table></div>
+<p><a href="results.json">完整 TRAIN、VAL、TEST 数字及数据身份</a></p>
+</main></html>
