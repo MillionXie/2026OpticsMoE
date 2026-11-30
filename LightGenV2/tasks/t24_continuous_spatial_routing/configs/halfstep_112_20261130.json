@@ -1,0 +1,22 @@
+{
+  "dataset_config": "kather2016.json",
+  "seed": 37,
+  "gpu_uuid": "GPU-e8837b85-d55b-8e81-aaa5-ec1ac326932d",
+  "epochs": 100,
+  "modes": ["fixed", "half_step"],
+  "expert_size": 224,
+  "stride": 112,
+  "active_size": 560,
+  "canvas_size": 600,
+  "training": {
+    "batch": 32,
+    "phase_lr": 0.003,
+    "head_lr": 0.001,
+    "label_smoothing": 0.02,
+    "clip_grad_norm": 5.0,
+    "augmentation": "none"
+  },
+  "geometry": "At stride 112, top-left coordinates lie in [0,112,224,336] on each axis. Fixed uses the four extremes. Both have one shared 560x560 expert phase mask and a second 560x560 global phase mask, and enforce no overlap between two selected 224x224 footprints. Nearby candidate windows may overlap across different samples.",
+  "selection": "Matched fresh seed, original TRAIN, fixed 100 epochs. Highest full original VAL count, lowest CE, then earliest exact tie. Original TEST after lock, historically exposed.",
+  "analysis": "Each model gets its natural TEST eval at best and common last. Half-step best also gets nearest-corner snapping and a seed+112 cyclic permutation of window locations within ordered coarse-corner pair, preserving image, gate powers and backbone."
+}
