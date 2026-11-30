@@ -1,0 +1,134 @@
+{
+  "fixed": {
+    "blood_s37_diffraction": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 81
+    },
+    "blood_s37_fourier_diverse": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 24
+    },
+    "blood_s37_fourier_diverse_swap": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 19
+    },
+    "blood_s37_fourier_shared": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 84
+    },
+    "blood_s53_diffraction": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 83
+    },
+    "blood_s53_fourier_diverse": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 19
+    },
+    "blood_s53_fourier_diverse_swap": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 30
+    },
+    "blood_s53_fourier_shared": {
+      "epochs": 100,
+      "steps": 37400,
+      "selected_epoch": 65
+    },
+    "kather_s37_diffraction": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 99
+    },
+    "kather_s37_fourier_diverse": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 32
+    },
+    "kather_s37_fourier_diverse_swap": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 36
+    },
+    "kather_s37_fourier_shared": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 99
+    },
+    "kather_s53_diffraction": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 57
+    },
+    "kather_s53_fourier_diverse": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 58
+    },
+    "kather_s53_fourier_diverse_swap": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 49
+    },
+    "kather_s53_fourier_shared": {
+      "epochs": 100,
+      "steps": 11000,
+      "selected_epoch": 49
+    }
+  },
+  "continuous": {
+    "blood_s37_diffraction": {
+      "epochs": 12,
+      "selected_epoch": 6,
+      "steps": 4488,
+      "parent_best_sha256": "6f0299710d0d5183c72b5d9f2a7782ec3c9f1d93fc7e5e1c4ef8118152f59640"
+    },
+    "blood_s37_fourier_diverse": {
+      "epochs": 12,
+      "selected_epoch": 0,
+      "steps": 4488,
+      "parent_best_sha256": "546bb9184f170e2e52b0b3b549328fb34210106dea2d74628d1893fc2cfd3d75"
+    },
+    "blood_s53_diffraction": {
+      "epochs": 12,
+      "selected_epoch": 2,
+      "steps": 4488,
+      "parent_best_sha256": "e5613b8db3332d32457aa599e0d3b1db4d4cf6779f3bdf66c8745f1d5099f643"
+    },
+    "blood_s53_fourier_diverse": {
+      "epochs": 12,
+      "selected_epoch": 11,
+      "steps": 4488,
+      "parent_best_sha256": "0dd213336b4c2e4a1f3c24b820d161028a9e5df81673bb2b57336fce3dc838fc"
+    },
+    "kather_s37_diffraction": {
+      "epochs": 12,
+      "selected_epoch": 0,
+      "steps": 1320,
+      "parent_best_sha256": "9e7ed2d02cc00b78e0b32417abd73b4f33ad8317ddc0d72c4fae0a2b8f4ea59c"
+    },
+    "kather_s37_fourier_diverse": {
+      "epochs": 12,
+      "selected_epoch": 0,
+      "steps": 1320,
+      "parent_best_sha256": "5434b45f9f444e393e3861175246e89c060091211d6c0d919edcfd40c24b64fd"
+    },
+    "kather_s53_diffraction": {
+      "epochs": 12,
+      "selected_epoch": 6,
+      "steps": 1320,
+      "parent_best_sha256": "bfeb5f096b727bacbbcd12e922a798e2519826eb13f8d9b9210f3717b2b041d0"
+    },
+    "kather_s53_fourier_diverse": {
+      "epochs": 12,
+      "selected_epoch": 12,
+      "steps": 1320,
+      "parent_best_sha256": "ff62807e1992553f5627f76b27b70a53acc6d67455d3c9b9d3f8f464eb580bc6"
+    }
+  }
+}
