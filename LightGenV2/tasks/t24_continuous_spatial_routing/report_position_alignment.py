@@ -253,8 +253,9 @@ def page(report, out):
     for name, cases in report['datasets'].items():
         for seed, case in cases.items():
             a, b = (case['arms'][mode]['result'] for mode in MODES)
+            start = [case['arms'][mode]['history'][0]['validation'] for mode in MODES]
             rows.append([DATASETS[name], seed, a['optimizer_steps'], a['selected_epoch'], b['selected_epoch'],
-                         accuracy(a['val']), accuracy(b['val'])])
+                         accuracy(start[0]), accuracy(start[1]), accuracy(a['val']), accuracy(b['val'])])
     sections = [
         f'<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         f'<title>掩膜坐标配准实验</title><style>{STYLE}</style><main>',
@@ -265,7 +266,10 @@ def page(report, out):
         f'<p>训练时以 {training["jitter_probability"]:.0%} 概率施加每轴至多 {training["jitter_max_px_per_axis"]:g} 像素的向内扰动。'
         '验证集保留原落点，按准确率和交叉熵选轮，'
         '两项均相同时选较早轮次，第 0 轮同样参与。原 TEST 用于开发，表中结果来自数值仿真。</p>',
-        table(['数据集', '种子', '每组更新数', '固定选轮', '配准选轮', '固定 VAL', '配准 VAL'], rows),
+        '<p>起始权重由固定掩膜训练得来。直接换用配准改变了同一权重的前向响应，'
+        '因此列出两组 E0 结果。本实验范围是复用旧权重后的配对微调。</p>',
+        table(['数据集', '种子', '每组更新数', '固定选轮', '配准选轮', '固定 E0 VAL', '配准 E0 VAL',
+               '固定获选 VAL', '配准获选 VAL'], rows),
     ]
     for name, cases in report['datasets'].items():
         sections.append(f'<h2>{DATASETS[name]}</h2>')

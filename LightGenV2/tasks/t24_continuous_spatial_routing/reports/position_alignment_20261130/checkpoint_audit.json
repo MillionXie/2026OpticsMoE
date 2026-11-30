@@ -1,0 +1,202 @@
+{
+  "blood_s37_absolute": {
+    "best": {
+      "epoch": 59,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.6200884580612183,
+        "global_phase": 0.5747604370117188,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.11617553979158401
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.8954458832740784,
+        "global_phase": 0.7507672309875488,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.15037038922309875
+      }
+    },
+    "verified_optimizer_steps": 37400
+  },
+  "blood_s37_local": {
+    "best": {
+      "epoch": 93,
+      "max_abs_change_from_parent": {
+        "first_phase": 2.1389000415802,
+        "global_phase": 1.0985593795776367,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.3587133288383484
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 2.271798849105835,
+        "global_phase": 1.1643877029418945,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.37435275316238403
+      }
+    },
+    "verified_optimizer_steps": 37400
+  },
+  "blood_s53_absolute": {
+    "best": {
+      "epoch": 32,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.4595201015472412,
+        "global_phase": 0.3548145592212677,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.049957018345594406
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.9674601554870605,
+        "global_phase": 0.7281899452209473,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.11427080631256104
+      }
+    },
+    "verified_optimizer_steps": 37400
+  },
+  "blood_s53_local": {
+    "best": {
+      "epoch": 91,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.977055549621582,
+        "global_phase": 1.1064040660858154,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.4079498052597046
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 1.067148208618164,
+        "global_phase": 1.1651298999786377,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.4206081032752991
+      }
+    },
+    "verified_optimizer_steps": 37400
+  },
+  "kather_s37_absolute": {
+    "best": {
+      "epoch": 28,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.2547028362751007,
+        "global_phase": 0.22435587644577026,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.033500947058200836
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.6740998029708862,
+        "global_phase": 0.5866328477859497,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.12583094835281372
+      }
+    },
+    "verified_optimizer_steps": 11000
+  },
+  "kather_s37_local": {
+    "best": {
+      "epoch": 37,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.47065502405166626,
+        "global_phase": 0.45482319593429565,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.12142206728458405
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.7576730847358704,
+        "global_phase": 0.8308610320091248,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.23361127078533173
+      }
+    },
+    "verified_optimizer_steps": 11000
+  },
+  "kather_s53_absolute": {
+    "best": {
+      "epoch": 0,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.0,
+        "global_phase": 0.0,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.0
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.6857595443725586,
+        "global_phase": 0.47642648220062256,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.14182069897651672
+      }
+    },
+    "verified_optimizer_steps": 11000
+  },
+  "kather_s53_local": {
+    "best": {
+      "epoch": 26,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.4547017216682434,
+        "global_phase": 0.4633195102214813,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.09581857919692993
+      }
+    },
+    "last": {
+      "epoch": 100,
+      "max_abs_change_from_parent": {
+        "first_phase": 0.9876059293746948,
+        "global_phase": 1.0364750623703003,
+        "router_phase": 0.0,
+        "offset_bias": 0.0,
+        "offset_slope": 0.0,
+        "shared_head.weight": 0.24434277415275574
+      }
+    },
+    "verified_optimizer_steps": 11000
+  }
+}
