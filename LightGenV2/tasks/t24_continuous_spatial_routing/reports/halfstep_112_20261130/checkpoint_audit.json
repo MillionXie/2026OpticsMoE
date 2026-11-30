@@ -1,0 +1,12 @@
+{
+  "fixed": {
+    "selected_epoch": 73,
+    "last_epoch": 100,
+    "actual_steps": 11000
+  },
+  "half_step": {
+    "selected_epoch": 69,
+    "last_epoch": 100,
+    "actual_steps": 11000
+  }
+}

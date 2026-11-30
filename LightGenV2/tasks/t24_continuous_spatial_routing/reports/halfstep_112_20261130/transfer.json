@@ -1,0 +1,67 @@
+{
+  "source": "35b01df48b05dc000076f4291558621ab3081b93",
+  "verified_pids": [
+    2327839,
+    2327917,
+    2328806,
+    2329594,
+    2329595
+  ],
+  "resource_exit": {
+    "live": [],
+    "gpu": []
+  },
+  "transfers": {
+    "smoke": {
+      "remote_local_archive_sha256": "35c9fd4b9567fee8dae4d0ef10a2307e25768bb69d1b01f33606c8a6cf3090d6",
+      "files": {
+        "fixed/manifest.json": "fa8d1dc822c57919e5aa88956260b616852c81cb166af51485856eae2d89202b",
+        "fixed/config.json": "f25d29ae7e99886f3285bc33b23d4766588fd252b205ba5b6d1b901429c89c41",
+        "fixed/metadata.json": "3d995033fc28d86e9dfb7472cb6d7848c831a0696fadfb4fce58f35808cb5238",
+        "fixed/admission.json": "fbe975159152e28c4e031a2faf5c6c5e5ee09aa2b37dfae99d39d4fa84133395",
+        "fixed/status.json": "53894bac5127a7a135046ab34b32fb33c921e1dd4bfe0e205302d74a95b290ea",
+        "half_step/manifest.json": "e78de7b55cc04c1d3af95e81103d1c7ed63fd0c8fee89862f9aa4315a1903498",
+        "half_step/config.json": "66499b34b9c3f7d3cbde2482da7925019e65b3616b4ba0c87318273026fecebe",
+        "half_step/metadata.json": "a75f2b7b3dbdb21b18be982e2ed92d5e96436ecb7406d91fb7061e0675d393b8",
+        "half_step/admission.json": "6cca173ea821a71092b6319831bdf5f720ca99b2f33a5b7fbc0657e191ef6ff7",
+        "half_step/status.json": "16a7828e1801c5f0640f99206ec968f94f384f3e9af32c3907940c0bde4f01be",
+        "cohort_status.json": "7e73a67ca869df9c599d361a07ed7e01ccf40ba25654a980c31203082e2f6b83"
+      }
+    },
+    "train": {
+      "remote_local_archive_sha256": "c61ee005ad712ff74e05d95120cba31ea7552620c26f2ecd60f3cdbdad9ba7d7",
+      "files": {
+        "fixed/manifest.json": "5579639b5eab2521e8fdfd40aa4fc698aa722f3744a191004488ce4f3816d536",
+        "fixed/last_checkpoint.pt": "3637828be4f6f21c0893134f54c5479e85548245067237839a82e9b176e20f61",
+        "fixed/config.json": "f25d29ae7e99886f3285bc33b23d4766588fd252b205ba5b6d1b901429c89c41",
+        "fixed/metadata.json": "3047fd1213a696d615a2d3f7193a9cd361e8cb77e6c8e51e5c28253cf16c63d0",
+        "fixed/predictions_test.npz": "fe555c2ae0d19dede076eb28074abd7062c92e6592ef8da91dcf8ce5f5978c42",
+        "fixed/predictions_last_test.npz": "a82db0cdbd9160d3a603f4758f8d7c60f1e1a01f3b7c1f208be0ca0eb1ae45db",
+        "fixed/selection_lock.json": "4be5157a024f12ae79a4a95ed12a016c46281d25fbab291e7e76196789a347e7",
+        "fixed/status.json": "b5762695b001327bcacadce7f4d5379edafa9f51e90de35999379bd6123b38b1",
+        "fixed/predictions_val.npz": "f5fa58b7df695eccc35b2abe56ba59df4f628cb171dd943e3d1e2e4ba8fdd385",
+        "fixed/result.json": "6704d5c0c621a86577f33e34accb316e0e04ce2c4704931ed3f583051378c8c0",
+        "fixed/history.json": "5c274888761a2cfbae3aac51d875f6b4e8e79a7a7b83220d918d391feedac2b8",
+        "fixed/predictions_train.npz": "64965eee58e45b42a6b2f11a99351a26282e7d83bb3cef60536bb92eace9d7b9",
+        "fixed/best_checkpoint.pt": "b34a509a74cd0eda4a50c001af3d38a13b5ccd265ae5acc6e2d9d7b8204462a7",
+        "half_step/manifest.json": "bd864feff0dc6690617eaf1b167f12624ebc3b6afbc8d811a9555518a357c747",
+        "half_step/last_checkpoint.pt": "5b3431b86954e9419e31ae8fbbc6022367257a3307376a2ebcd092f2b7402b64",
+        "half_step/config.json": "66499b34b9c3f7d3cbde2482da7925019e65b3616b4ba0c87318273026fecebe",
+        "half_step/predictions_swap_test.npz": "dd0209201194b884d4347ab6fcd8be9e4dfccf7413c2e44f69c94db5610beafa",
+        "half_step/metadata.json": "0b0b2355f7202d58bdea44b7438a1ad46bc9c5753ab2e7788d4eb1a972e5e638",
+        "half_step/predictions_test.npz": "51ba1af040c6035655ccd6fc767f6be16fc9d47ee55bd9e88e801d131f683a6b",
+        "half_step/predictions_last_test.npz": "568e25f6e63ffdbdf83384c49fcf6ae04940c96713791075082c20bd8ac17f51",
+        "half_step/selection_lock.json": "9f7ca7ab2e26ec59e469ff5891163bdaecd6b5c3b9c1b6650c8987ebba43e26c",
+        "half_step/status.json": "458dd85b11fac051533dacf142abbf4248527cae76d2008ca329e723fb33a93e",
+        "half_step/predictions_val.npz": "b3a958ae585278cb0025e0e927e0cf6bae329055b5b982efe80f6d0a1a7832cc",
+        "half_step/result.json": "e4c5d42908c540373c62e873faac37bc090889e6d8298667a3c9659393e5182f",
+        "half_step/history.json": "0c13faffb4c850df901349fa52739c33a76dc6b387a10150617baed4b016d7a3",
+        "half_step/predictions_train.npz": "d1ea6e46d2ad56fae27df2df291045a3e98bc558cd444c60cfb75abeecb8493b",
+        "half_step/predictions_snap_test.npz": "9090df37ba96f03b6c1d0318f26e2ef17abd679fb6b912863aa10f26d87a5e91",
+        "half_step/best_checkpoint.pt": "6945893035997e34abded8982c794e5d1dc75c85843faf5e1d7aaa18fb6cf9f7",
+        "cohort_status.json": "d8b15349018d66083d11dddfe16548e61c2c7d2e9682707b26c7863ae2c03788",
+        "controller.log": "c10d48121e23f9f6234ac53214fed9d785c0dd76c5040b81ca20883fa8763303"
+      }
+    }
+  }
+}

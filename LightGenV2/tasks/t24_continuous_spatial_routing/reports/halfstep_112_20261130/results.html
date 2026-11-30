@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>半窗步长的空间路由</title><style>body{font:15px/1.55 system-ui,sans-serif;color:#1f2f39;max-width:1160px;margin:auto;padding:20px}
+h1,h2,h3{line-height:1.3}h2{margin-top:2em}table{border-collapse:collapse;margin:12px 0;white-space:nowrap}
+th,td{padding:5px 9px;text-align:right;border-bottom:1px solid #dae0e3}th{background:#f2f5f6}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}a{color:#075b79}img{max-width:100%;height:auto}code{overflow-wrap:anywhere}
+label{display:inline-block;margin:0 12px 8px 0}input,select,button{font:inherit;padding:4px 7px}button{margin-right:6px}</style><main>
+<h1>半窗步长的空间路由</h1>
+<p>Kather2016 种子 37。两组使用相同的 560² 掩膜、224² 输入窗口、初始权重和 TRAIN 更新预算，共 100 轮。固定组有四个候选，半窗组有以 112 px 为步长的 16 个候选，每张图选两个互不重叠的位置。VAL 依次按正确数、交叉熵和较早轮次选权重。</p>
+<div class="scroll"><table><thead><tr><th>组别</th><th>获选轮</th><th>更新数</th><th>获选 TRAIN</th><th>获选 VAL</th><th>获选 TEST</th><th>第 100 轮 TEST</th></tr></thead><tbody><tr><td>固定四角</td><td>73</td><td>11000</td><td>98.37% (3,439/3,496)</td><td>76.33% (574/752)</td><td>73.80% (555/752)</td><td>72.74% (547/752)</td></tr><tr><td>半窗步长</td><td>69</td><td>11000</td><td>92.76% (3,243/3,496)</td><td>73.54% (553/752)</td><td>70.21% (528/752)</td><td>68.75% (517/752)</td></tr></tbody></table></div>
+<img src="training_curves.svg" alt="两组在线训练损失和验证准确率，圆点表示获选轮次">
+<h2>冻结掩膜后改变落点</h2>
+<p>吸附将两个位置分别移到各自最近的角。交换在同一有序角对内重排落点，图像、门功率和捕获功率由接收样本保留。</p>
+<p>吸附实际改变 752 张图的落点。交换在 752 张可配对的图上进行，0 张的有序落点实际发生变化。</p>
+<div class="scroll"><table><thead><tr><th>比较</th><th>甲组</th><th>乙组</th><th>乙纠错</th><th>乙新增错误</th><th>乙减甲（百分点）</th></tr></thead><tbody><tr><td>半窗步长相对固定四角，获选权重</td><td>73.80% (555/752)</td><td>70.21% (528/752)</td><td>60</td><td>87</td><td>-3.59</td></tr><tr><td>半窗步长相对固定四角，第 100 轮</td><td>72.74% (547/752)</td><td>68.75% (517/752)</td><td>53</td><td>83</td><td>-3.99</td></tr><tr><td>自然路由相对吸附四角</td><td>12.50% (94/752)</td><td>70.21% (528/752)</td><td>464</td><td>30</td><td>+57.71</td></tr><tr><td>自然路由相对同角对交换落点</td><td>70.21% (528/752)</td><td>70.21% (528/752)</td><td>0</td><td>0</td><td>+0.00</td></tr></tbody></table></div>
+<h2>哪些掩膜区域收到输入</h2>
+<div class="scroll"><table><thead><tr><th>组别</th><th>用过的窗口</th><th>至少用一个非角点的图数</th><th>用过的无序窗对</th><th>最常见窗对图数</th><th>覆盖几何面积</th></tr></thead><tbody><tr><td>固定四角</td><td>3</td><td>0</td><td>2</td><td>542</td><td>48%</td></tr><tr><td>半窗步长</td><td>4</td><td>752</td><td>2</td><td>662</td><td>40%</td></tr></tbody></table></div>
+<p>图中每格为 112² 掩膜子区。数值表示其几何范围被输入窗口覆盖的 TEST 图像比例。</p>
+<img src="mask_coverage.svg" alt="实际输入窗口在两组首层掩膜上的测试覆盖频率">
+<div class="scroll"><table><thead><tr><th>半窗编号</th><th>上边缘 y (px)</th><th>左边缘 x (px)</th><th>图数</th><th>图像选择率</th><th>分配的输入功率份额</th></tr></thead><tbody><tr><td>01</td><td>0</td><td>0</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>02</td><td>0</td><td>112</td><td>90</td><td>11.97%</td><td>1.50%</td></tr><tr><td>03</td><td>0</td><td>224</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>04</td><td>0</td><td>336</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>05</td><td>112</td><td>0</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>06</td><td>112</td><td>112</td><td>662</td><td>88.03%</td><td>82.99%</td></tr><tr><td>07</td><td>112</td><td>224</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>08</td><td>112</td><td>336</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>09</td><td>224</td><td>0</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>10</td><td>224</td><td>112</td><td>90</td><td>11.97%</td><td>10.47%</td></tr><tr><td>11</td><td>224</td><td>224</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>12</td><td>224</td><td>336</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>13</td><td>336</td><td>0</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>14</td><td>336</td><td>112</td><td>662</td><td>88.03%</td><td>5.04%</td></tr><tr><td>15</td><td>336</td><td>224</td><td>0</td><td>0.00%</td><td>0.00%</td></tr><tr><td>16</td><td>336</td><td>336</td><td>0</td><td>0.00%</td><td>0.00%</td></tr></tbody></table></div>
+<p>窗口之间共享部分掩膜像素。采样率和冻结后的落点干预衡量位置使用与依赖，独立的专家语义和跨种子复现仍需单独验证。原测试集曾用于历史开发。</p>
+<p><a href="results.json">逐轮数值、路由统计和文件校验</a></p></main></html>
