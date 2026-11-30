@@ -1,0 +1,21 @@
+{
+  "datasets": ["kather", "blood"],
+  "seeds": [37, 53],
+  "modes": ["absolute", "local"],
+  "gpu_uuids": {"37": "GPU-e8837b85-d55b-8e81-aaa5-ec1ac326932d", "53": "GPU-3f60d773-4dd8-d706-ef48-a4dfc5af6c55"},
+  "parent_cohort": "corner_offset_recovery_20261129",
+  "parent_source": "a5ed9cd9524355308166c0c948f56bf5303e54f0",
+  "fixed_epochs": 100,
+  "training": {
+    "batch": 32,
+    "phase_lr": 0.0003,
+    "head_lr": 0.0001,
+    "label_smoothing": 0.02,
+    "clip_grad_norm": 5.0,
+    "jitter_probability": 0.5,
+    "jitter_max_px_per_axis": 4.0
+  },
+  "test_inward_shifts_px_per_axis": [0, 3, 8],
+  "protocol": "For each dataset and seed, initialize both arms with the same VAL-locked recoverable offset checkpoint, reset Adam, and fix router and offset parameters. Match archived Top-2, original coordinates, gate power, batch order and TRAIN placement perturbations. Compare absolute first mask against a per-slot registered first mask. Select on natural original VAL correct count, then CE and earliest exact tie, with E0 eligible. Keep full original TEST and predetermined +3,+8 inward challenge evaluations of the selected checkpoint and the common last checkpoint. Historically exposed TEST.",
+  "scope": "Optical numerical experiment. Local registration applies a shifted phase pattern per selected copy, retaining absolute downstream optics. The separate frozen CCD position-code probe adds an electronic readout experiment rather than an optical change."
+}
